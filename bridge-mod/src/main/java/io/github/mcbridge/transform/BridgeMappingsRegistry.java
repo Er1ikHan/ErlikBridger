@@ -5901,6 +5901,14 @@ public final class BridgeMappingsRegistry {
                     "(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/block/dispatch/BlockStateModel;JI)V",
                     Opcodes.INVOKESTATIC, cs41, "submitBreakingBlockModel",
                     "(Lnet/minecraft/client/renderer/OrderedSubmitNodeCollector;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/block/dispatch/BlockStateModel;JI)V", false);
+            registerMethod(snc, "submitNameTag",
+                    "(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/world/phys/Vec3;ILnet/minecraft/network/chat/Component;ZIDLnet/minecraft/client/renderer/state/level/CameraRenderState;)V",
+                    Opcodes.INVOKESTATIC, cs41, "submitNameTagLegacy",
+                    "(Lnet/minecraft/client/renderer/OrderedSubmitNodeCollector;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/world/phys/Vec3;ILnet/minecraft/network/chat/Component;ZIDLnet/minecraft/client/renderer/state/level/CameraRenderState;)V", false);
+            registerMethod(snc, "submitMovingBlock",
+                    "(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/block/MovingBlockRenderState;)V",
+                    Opcodes.INVOKESTATIC, cs41, "submitMovingBlockLegacy",
+                    "(Lnet/minecraft/client/renderer/OrderedSubmitNodeCollector;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/block/MovingBlockRenderState;)V", false);
         }
 
         for (String lazyOwner : new String[]{

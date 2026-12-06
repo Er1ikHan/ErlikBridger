@@ -3361,6 +3361,32 @@ public final class LegacyClientShims {
         }
     }
 
+    public static void submitNameTagLegacy(
+            net.minecraft.client.renderer.OrderedSubmitNodeCollector collector,
+            PoseStack pose,
+            net.minecraft.world.phys.Vec3 pos,
+            int yOffset,
+            net.minecraft.network.chat.Component text,
+            boolean seeThrough,
+            int packedLight,
+            double distanceToCameraSq,
+            net.minecraft.client.renderer.state.level.CameraRenderState camera
+    ) {
+        if (collector != null && text != null) {
+            collector.submitNameTag(pose, pos, yOffset, text, seeThrough, packedLight, camera);
+        }
+    }
+
+    public static void submitMovingBlockLegacy(
+            net.minecraft.client.renderer.OrderedSubmitNodeCollector collector,
+            PoseStack pose,
+            net.minecraft.client.renderer.block.MovingBlockRenderState state
+    ) {
+        if (collector != null && state != null) {
+            collector.submitMovingBlock(pose, state, 0);
+        }
+    }
+
     public static void submitMultiLayerBlockModel(
             net.minecraft.client.renderer.OrderedSubmitNodeCollector collector,
             PoseStack pose,
