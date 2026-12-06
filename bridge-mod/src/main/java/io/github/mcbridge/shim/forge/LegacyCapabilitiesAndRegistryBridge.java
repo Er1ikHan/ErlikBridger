@@ -199,6 +199,33 @@ public final class LegacyCapabilitiesAndRegistryBridge {
         return holder;
     }
 
+    /**
+     * Bridges {@code TypedInstance.is(Holder)} without requiring strict {@code ==} reference equality
+     * against standalone {@code DeferredHolder}/{@code DeferredBlock}/{@code DeferredItem} wrappers.
+     */
+    public static <T> boolean typedInstanceIsHolder(
+            net.minecraft.core.TypedInstance<T> instance,
+            net.minecraft.core.Holder<T> holder
+    ) {
+        if (instance == null || holder == null) {
+            return false;
+        }
+        net.minecraft.core.Holder<T> effective = getHolderDelegate(holder);
+        net.minecraft.core.Holder<T> own = instance.typeHolder();
+        if (own == effective || own == holder) {
+            return true;
+        }
+        if (own != null && effective != null) {
+            if (own.is(effective)) {
+                return true;
+            }
+            if (own.isBound() && effective.isBound() && own.value() == effective.value()) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     public static <R, T> T getHolderData(net.minecraft.core.Holder<R> holder, DataMapType<R, T> type) {
         return null;
     }
@@ -278,8 +305,8 @@ public final class LegacyCapabilitiesAndRegistryBridge {
     }
 
     private static final class AttachmentStore {
-        private static final Map<Object, Map<AttachmentType<?>, Object>> DATA =
-                Collections.synchronizedMap(new WeakHashMap<>());
+        private static final io.github.mcbridge.shim.WeakIdentityMap<Object, Map<AttachmentType<?>, Object>> DATA =
+                new io.github.mcbridge.shim.WeakIdentityMap<>();
 
         static boolean has(Object holder, AttachmentType<?> type) {
             Map<AttachmentType<?>, Object> m = DATA.get(holder);

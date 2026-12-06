@@ -837,8 +837,8 @@ public final class LegacyVampirismBridge {
     }
 
     public static class FactionPlayerHandler implements IFactionPlayerHandler {
-        private static final Map<Player, FactionPlayerHandler> HANDLERS =
-                Collections.synchronizedMap(new WeakHashMap<>());
+        private static final io.github.mcbridge.shim.WeakIdentityMap<Player, FactionPlayerHandler> HANDLERS =
+                new io.github.mcbridge.shim.WeakIdentityMap<>();
         private final Player player;
         private IPlayableFaction<?> faction;
         private int level;

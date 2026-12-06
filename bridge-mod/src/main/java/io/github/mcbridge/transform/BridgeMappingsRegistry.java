@@ -4612,6 +4612,27 @@ public final class BridgeMappingsRegistry {
 
         String typedIface = "net/minecraft/core/TypedInstance";
         String typedIsDesc = "(Ljava/lang/Object;)Z";
+        for (String tiOwner : new String[]{
+                typedIface,
+                "net/minecraft/world/level/block/state/BlockState",
+                "net/minecraft/world/level/block/state/BlockBehaviour$BlockStateBase",
+                "net/minecraft/world/item/ItemStack",
+                "net/minecraft/world/item/ItemInstance",
+                "net/minecraft/world/level/material/FluidState",
+                "net/minecraft/world/entity/Entity",
+                "net/minecraft/world/entity/LivingEntity",
+                "net/minecraft/world/entity/Mob",
+                "net/minecraft/world/entity/player/Player"
+        }) {
+            registerMethod(
+                    tiOwner, "is", "(Lnet/minecraft/core/Holder;)Z",
+                    Opcodes.INVOKESTATIC,
+                    "io/github/mcbridge/shim/forge/LegacyCapabilitiesAndRegistryBridge",
+                    "typedInstanceIsHolder",
+                    "(Lnet/minecraft/core/TypedInstance;Lnet/minecraft/core/Holder;)Z",
+                    false
+            );
+        }
         String bsCls = "net/minecraft/world/level/block/state/BlockState";
         String bsBaseCls = "net/minecraft/world/level/block/state/BlockBehaviour$BlockStateBase";
         String bsBaseDesc = "L" + bsBaseCls + ";";

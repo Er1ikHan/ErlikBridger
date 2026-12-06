@@ -512,15 +512,71 @@ public final class LegacyClientEventsBridge {
     }
 
     public static class RenderLivingEvent extends Event {
-        public LivingEntity getEntity() { return null; }
-        public PoseStack getPoseStack() { return new PoseStack(); }
-        public float getPartialTick() { return 0.0F; }
-        public LegacyClientShims.MultiBufferSource getMultiBufferSource() {
-            return LegacyClientShims.MultiBufferSource.immediate(null);
+        private final LivingEntity entity;
+        private final LivingEntityRenderer<?, ?, ?> renderer;
+        private final float partialTick;
+        private final PoseStack poseStack;
+        private final LegacyClientShims.MultiBufferSource multiBufferSource;
+        private final int packedLight;
+
+        public RenderLivingEvent() {
+            this(null, null, 0.0F, null, null, 15728880);
         }
-        public int getPackedLight() { return 15728880; }
-        public static class Pre extends RenderLivingEvent implements ICancellableEvent {}
-        public static class Post extends RenderLivingEvent {}
+
+        public RenderLivingEvent(
+                LivingEntity entity,
+                LivingEntityRenderer<?, ?, ?> renderer,
+                float partialTick,
+                PoseStack poseStack,
+                LegacyClientShims.MultiBufferSource multiBufferSource,
+                int packedLight
+        ) {
+            this.entity = entity;
+            this.renderer = renderer;
+            this.partialTick = partialTick;
+            this.poseStack = poseStack;
+            this.multiBufferSource = multiBufferSource;
+            this.packedLight = packedLight;
+        }
+
+        public LivingEntity getEntity() { return entity; }
+        public LivingEntityRenderer<?, ?, ?> getRenderer() { return renderer; }
+        public PoseStack getPoseStack() { return poseStack != null ? poseStack : new PoseStack(); }
+        public float getPartialTick() { return partialTick; }
+        public LegacyClientShims.MultiBufferSource getMultiBufferSource() {
+            return multiBufferSource != null
+                    ? multiBufferSource
+                    : LegacyClientShims.MultiBufferSource.immediate(null);
+        }
+        public int getPackedLight() { return packedLight; }
+
+        public static class Pre extends RenderLivingEvent implements ICancellableEvent {
+            public Pre() { super(); }
+            public Pre(
+                    LivingEntity entity,
+                    LivingEntityRenderer<?, ?, ?> renderer,
+                    float partialTick,
+                    PoseStack poseStack,
+                    LegacyClientShims.MultiBufferSource multiBufferSource,
+                    int packedLight
+            ) {
+                super(entity, renderer, partialTick, poseStack, multiBufferSource, packedLight);
+            }
+        }
+
+        public static class Post extends RenderLivingEvent {
+            public Post() { super(); }
+            public Post(
+                    LivingEntity entity,
+                    LivingEntityRenderer<?, ?, ?> renderer,
+                    float partialTick,
+                    PoseStack poseStack,
+                    LegacyClientShims.MultiBufferSource multiBufferSource,
+                    int packedLight
+            ) {
+                super(entity, renderer, partialTick, poseStack, multiBufferSource, packedLight);
+            }
+        }
     }
 
     public static final class RenderPlayerEvent {

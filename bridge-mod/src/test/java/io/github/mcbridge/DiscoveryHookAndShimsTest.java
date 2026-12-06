@@ -3529,7 +3529,7 @@ class DiscoveryHookAndShimsTest {
     @Test
     @SuppressWarnings({"unchecked", "rawtypes"})
     void v50AndHolderSetAndLiveGameplayLinksWork() throws Exception {
-        assertEquals("70", io.github.mcbridge.transform.ModJarTransformer.BRIDGE_FORMAT_VERSION);
+        assertEquals("71", io.github.mcbridge.transform.ModJarTransformer.BRIDGE_FORMAT_VERSION);
 
         net.minecraft.SharedConstants.tryDetectVersion();
         net.minecraft.server.Bootstrap.bootStrap();
@@ -4158,7 +4158,7 @@ class DiscoveryHookAndShimsTest {
 
     @Test
     void v56PayloadRegistrarEntityJoinLoadedFromDiskAndModelManagerAtlasWork() throws Exception {
-        assertEquals("70", io.github.mcbridge.transform.ModJarTransformer.BRIDGE_FORMAT_VERSION);
+        assertEquals("71", io.github.mcbridge.transform.ModJarTransformer.BRIDGE_FORMAT_VERSION);
 
         // 1. EntityJoinLevelEvent exposes loadedFromDisk() with 2-arg and 3-arg constructors
         io.github.mcbridge.shim.forge.LegacyGameplayEventsBridge.EntityJoinLevelEvent defaultJoin =
@@ -4254,7 +4254,7 @@ class DiscoveryHookAndShimsTest {
 
     @Test
     void v57FaunaEngineAndBookOfDragonsEntityFieldsLifecycleOrderAndTextureShimsWork() throws Exception {
-        assertEquals("70", io.github.mcbridge.transform.ModJarTransformer.BRIDGE_FORMAT_VERSION);
+        assertEquals("71", io.github.mcbridge.transform.ModJarTransformer.BRIDGE_FORMAT_VERSION);
 
         // 1. FMLCommonSetupEvent must fire BEFORE RegisterPayloadHandlersEvent, and PayloadRegistrar.executesOn(HandlerThread) must work
         String modId = "test_v57_order";
@@ -4394,7 +4394,7 @@ class DiscoveryHookAndShimsTest {
 
     @Test
     void v58MowzieAndGlobalAccessWidenerAndShimsWork() throws Exception {
-        assertEquals("70", io.github.mcbridge.transform.ModJarTransformer.BRIDGE_FORMAT_VERSION);
+        assertEquals("71", io.github.mcbridge.transform.ModJarTransformer.BRIDGE_FORMAT_VERSION);
 
         // 1. NbtUtils UUID & BlockPos round-trips
         java.util.UUID id = java.util.UUID.fromString("12345678-1234-5678-9abc-def012345678");
@@ -4488,7 +4488,7 @@ class DiscoveryHookAndShimsTest {
 
     @Test
     void v59BookOfDragonsCoreFaunaUnpackAtlasSplitAndAlexsMobsRenderTypesWork() throws Exception {
-        assertEquals("70", io.github.mcbridge.transform.ModJarTransformer.BRIDGE_FORMAT_VERSION);
+        assertEquals("71", io.github.mcbridge.transform.ModJarTransformer.BRIDGE_FORMAT_VERSION);
 
         // 1. migrateItemAtlasSourcesFromBlocksJson moves trims/items/* to items.json & keeps gui/* in blocks.json
         java.util.Map<String, byte[]> ratsEntries = new java.util.LinkedHashMap<>();
@@ -4585,7 +4585,7 @@ class DiscoveryHookAndShimsTest {
 
     @Test
     void v60TemptRangeUpsideDownLegacyModelRenderAndClientShimsWork() throws Exception {
-        assertEquals("70", io.github.mcbridge.transform.ModJarTransformer.BRIDGE_FORMAT_VERSION);
+        assertEquals("71", io.github.mcbridge.transform.ModJarTransformer.BRIDGE_FORMAT_VERSION);
 
         // 1. Legacy 8-arg renderToBuffer dispatch + re-entrancy guard when calling renderModelToBuffer (super)
         var emptyPart = new net.minecraft.client.model.geom.ModelPart(java.util.List.of(), java.util.Map.of());
@@ -4758,7 +4758,7 @@ class DiscoveryHookAndShimsTest {
 
     @Test
     void v61UmvuthiCanAttackCapeLayerShaderTexAndMixinInterfacePruningWork() throws Exception {
-        assertEquals("70", io.github.mcbridge.transform.ModJarTransformer.BRIDGE_FORMAT_VERSION);
+        assertEquals("71", io.github.mcbridge.transform.ModJarTransformer.BRIDGE_FORMAT_VERSION);
 
         // 1. ItemInHandRenderer 7-arg renderItem & rsSetShaderTexture(int, int)
         var ihr = new io.github.mcbridge.shim.mc.LegacyClientShims.ItemInHandRenderer();
@@ -4982,7 +4982,7 @@ class DiscoveryHookAndShimsTest {
 
     @Test
     void v62PrunedInterfaceRelocationPoseStackEntityModelFieldsAndPortalBiomeFixesWork() throws Exception {
-        assertEquals("70", ModJarTransformer.BRIDGE_FORMAT_VERSION);
+        assertEquals("71", ModJarTransformer.BRIDGE_FORMAT_VERSION);
         BridgeMappingsRegistry reg = new BridgeMappingsRegistry();
 
         // 1. PoseStack & PoseStack$Pose Matrix4f / Quaternionf redirects
@@ -5222,7 +5222,7 @@ class DiscoveryHookAndShimsTest {
 
     @Test
     void v63PrunesActiveMixinWithUnguardedCastToPrunedInterface() throws Exception {
-        assertEquals("70", ModJarTransformer.BRIDGE_FORMAT_VERSION);
+        assertEquals("71", ModJarTransformer.BRIDGE_FORMAT_VERSION);
         BridgeMappingsRegistry reg = new BridgeMappingsRegistry();
         Path tmpRoot = Files.createTempDirectory("v63-dep-prune");
         try {
@@ -5342,7 +5342,7 @@ class DiscoveryHookAndShimsTest {
 
     @Test
     void v64NeutralMobNativeImageStructureAndRendererRedirectsWork() {
-        assertEquals("70", ModJarTransformer.BRIDGE_FORMAT_VERSION);
+        assertEquals("71", ModJarTransformer.BRIDGE_FORMAT_VERSION);
         int argb = 0xAA112233;
         int abgr = (argb & 0xFF00FF00) | ((argb & 0x00FF0000) >>> 16) | ((argb & 0x000000FF) << 16);
         assertEquals(0xAA332211, abgr);
@@ -5544,7 +5544,7 @@ class DiscoveryHookAndShimsTest {
 
     @Test
     void v65TreePlacersAndMaterialRulesBridgesWork() {
-        assertEquals("70", ModJarTransformer.BRIDGE_FORMAT_VERSION);
+        assertEquals("71", ModJarTransformer.BRIDGE_FORMAT_VERSION);
 
         BridgeMappingsRegistry reg = new BridgeMappingsRegistry();
         ClassHierarchyIndex hierarchy = new ClassHierarchyIndex(DiscoveryHookAndShimsTest.class.getClassLoader());
@@ -5691,7 +5691,7 @@ class DiscoveryHookAndShimsTest {
 
     @Test
     void v66PersistenceHumanoidFieldsComponentsTwilightWorldgenAndSpawnerCategoriesWork() throws Exception {
-        assertEquals("70", ModJarTransformer.BRIDGE_FORMAT_VERSION);
+        assertEquals("71", ModJarTransformer.BRIDGE_FORMAT_VERSION);
 
         // 1. Legacy entity NBT method finder finds subclass overrides and skips vanilla/bridge classes
         class DummyVanillaBase {
@@ -5906,7 +5906,7 @@ class DiscoveryHookAndShimsTest {
 
     @Test
     void v67RenderStateTwilightWorldgenAndVillageLifecycleWork() {
-        assertEquals("70", ModJarTransformer.BRIDGE_FORMAT_VERSION);
+        assertEquals("71", ModJarTransformer.BRIDGE_FORMAT_VERSION);
 
         // 1. ArmedEntityRenderState / HumanoidRenderState runtime shims (attackTime, attackArm, swingAnimationType, partialTick, Gui heights)
         var hrs = new net.minecraft.client.renderer.entity.state.HumanoidRenderState();
@@ -6037,7 +6037,7 @@ class DiscoveryHookAndShimsTest {
 
     @Test
     void v68ItemEnchantmentDensitySamplingEntityNamesAndRenderLayerWork() {
-        assertEquals("70", ModJarTransformer.BRIDGE_FORMAT_VERSION);
+        assertEquals("71", ModJarTransformer.BRIDGE_FORMAT_VERSION);
 
         // 1. ItemStack.getEnchantmentLevel & supportsEnchantment null/empty safety
         assertEquals(0, LegacyToolAndArmorItems.itemStackGetEnchantmentLevel(net.minecraft.world.item.ItemStack.EMPTY, null));
@@ -6173,7 +6173,7 @@ class DiscoveryHookAndShimsTest {
 
     @Test
     void v69SubmitNameTagAndMovingBlockWork() {
-        assertEquals("70", ModJarTransformer.BRIDGE_FORMAT_VERSION);
+        assertEquals("71", ModJarTransformer.BRIDGE_FORMAT_VERSION);
 
         LegacyClientShims.submitNameTagLegacy(null, null, null, 0, null, false, 0, 0.0D, null);
         LegacyClientShims.submitMovingBlockLegacy(null, null, null);
@@ -6242,7 +6242,7 @@ class DiscoveryHookAndShimsTest {
 
     @Test
     void v70CommonHooksDeferredHolderTagsAndConfiguredFeatureLookupWork() throws Exception {
-        assertEquals("70", ModJarTransformer.BRIDGE_FORMAT_VERSION);
+        assertEquals("71", ModJarTransformer.BRIDGE_FORMAT_VERSION);
         net.minecraft.server.Bootstrap.bootStrap();
 
         // 1. CommonHooks shims (including Vampirism Hunter crossbow getProjectile)
@@ -6381,6 +6381,108 @@ class DiscoveryHookAndShimsTest {
                 }, 0);
         assertTrue(ops.contains("io/github/mcbridge/shim/mc/LegacyWorldgenAndDataBridge.lookupRegistryOrThrow(Lnet/minecraft/core/RegistryAccess;Lnet/minecraft/resources/ResourceKey;)Lnet/minecraft/core/Registry;"),
                 "Got: " + ops);
+    }
+
+    @Test
+    void v71WeakIdentityMapTypedInstanceIsHolderAndRenderLivingEventWork() throws Exception {
+        assertEquals("71", ModJarTransformer.BRIDGE_FORMAT_VERSION);
+        net.minecraft.server.Bootstrap.bootStrap();
+
+        // 1. WeakIdentityMap & Entity maps never invoke key.hashCode() or equals()
+        io.github.mcbridge.shim.WeakIdentityMap<Object, String> idMap = new io.github.mcbridge.shim.WeakIdentityMap<>();
+        Object throwingKey = new Object() {
+            @Override
+            public int hashCode() {
+                throw new IllegalStateException("Tried to access entity ID before ID assignment");
+            }
+
+            @Override
+            public boolean equals(Object obj) {
+                throw new IllegalStateException("equals() must not be called");
+            }
+        };
+        idMap.put(throwingKey, "ok");
+        assertEquals("ok", idMap.get(throwingKey));
+        assertTrue(idMap.containsKey(throwingKey));
+        assertEquals("ok", idMap.computeIfAbsent(throwingKey, k -> "other"));
+        assertEquals("ok", idMap.remove(throwingKey));
+        assertFalse(idMap.containsKey(throwingKey));
+
+        var unsafeField = sun.misc.Unsafe.class.getDeclaredField("theUnsafe");
+        unsafeField.setAccessible(true);
+        var unsafe = (sun.misc.Unsafe) unsafeField.get(null);
+        net.minecraft.world.entity.Entity unassignedEntity =
+                (net.minecraft.world.entity.Entity) unsafe.allocateInstance(net.minecraft.world.entity.Marker.class);
+        assertThrows(IllegalStateException.class, unassignedEntity::hashCode);
+        LegacyEntityBridge.setEntityNoCulling(unassignedEntity, true);
+        assertTrue(LegacyEntityBridge.isEntityNoCulling(unassignedEntity));
+        LegacyEntityBridge.setEntityNoCulling(unassignedEntity, false);
+        assertNotNull(LegacyEntityBridge.getPersistentData(unassignedEntity));
+
+        // 2. TypedInstance.is(Holder) works with standalone DeferredBlock/DeferredHolder & rewrites bytecode
+        net.minecraft.core.Holder<net.minecraft.world.level.block.Block> stoneHolder =
+                net.minecraft.core.registries.BuiltInRegistries.BLOCK.wrapAsHolder(net.minecraft.world.level.block.Blocks.STONE);
+        var deferredStone = LegacyDeferredRegisterBridge.DeferredBlock.create(
+                net.minecraft.core.registries.Registries.BLOCK,
+                net.minecraft.resources.Identifier.withDefaultNamespace("stone"));
+        var deferredDirt = LegacyDeferredRegisterBridge.DeferredBlock.create(
+                net.minecraft.core.registries.Registries.BLOCK,
+                net.minecraft.resources.Identifier.withDefaultNamespace("dirt"));
+        net.minecraft.world.level.block.state.BlockState stoneState =
+                net.minecraft.world.level.block.Blocks.STONE.defaultBlockState();
+        // Raw MC 26.3 reference-equality check fails on standalone DeferredHolder wrappers:
+        assertFalse(stoneState.is(deferredStone));
+        assertTrue(LegacyCapabilitiesAndRegistryBridge.typedInstanceIsHolder(stoneState, stoneHolder));
+        assertTrue(LegacyCapabilitiesAndRegistryBridge.typedInstanceIsHolder(stoneState, deferredStone));
+        assertFalse(LegacyCapabilitiesAndRegistryBridge.typedInstanceIsHolder(stoneState, deferredDirt));
+
+        BridgeMappingsRegistry reg = new BridgeMappingsRegistry();
+        ClassHierarchyIndex hierarchy = new ClassHierarchyIndex(DiscoveryHookAndShimsTest.class.getClassLoader());
+        ClassTransformPipeline pipeline = new ClassTransformPipeline(reg, hierarchy);
+        String callerCls = "com/example/v71/V71IsHolderCaller";
+        org.objectweb.asm.ClassWriter cw = new org.objectweb.asm.ClassWriter(org.objectweb.asm.ClassWriter.COMPUTE_MAXS);
+        cw.visit(org.objectweb.asm.Opcodes.V17, org.objectweb.asm.Opcodes.ACC_PUBLIC, callerCls, null, "java/lang/Object", null);
+        var mv = cw.visitMethod(org.objectweb.asm.Opcodes.ACC_PUBLIC | org.objectweb.asm.Opcodes.ACC_STATIC,
+                "isSame",
+                "(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/core/Holder;)Z",
+                null, null);
+        mv.visitCode();
+        mv.visitVarInsn(org.objectweb.asm.Opcodes.ALOAD, 0);
+        mv.visitVarInsn(org.objectweb.asm.Opcodes.ALOAD, 1);
+        mv.visitMethodInsn(org.objectweb.asm.Opcodes.INVOKEVIRTUAL,
+                "net/minecraft/world/level/block/state/BlockState",
+                "is",
+                "(Lnet/minecraft/core/Holder;)Z",
+                false);
+        mv.visitInsn(org.objectweb.asm.Opcodes.IRETURN);
+        mv.visitMaxs(2, 2);
+        mv.visitEnd();
+        cw.visitEnd();
+
+        var ops = new java.util.ArrayList<String>();
+        new org.objectweb.asm.ClassReader(pipeline.transformClass(cw.toByteArray()).bytes())
+                .accept(new org.objectweb.asm.ClassVisitor(org.objectweb.asm.Opcodes.ASM9) {
+                    @Override
+                    public org.objectweb.asm.MethodVisitor visitMethod(int a, String n, String d, String s, String[] e) {
+                        return new org.objectweb.asm.MethodVisitor(org.objectweb.asm.Opcodes.ASM9) {
+                            @Override
+                            public void visitMethodInsn(int op, String o, String mn, String md, boolean itf) {
+                                ops.add(o + "." + mn + md);
+                            }
+                        };
+                    }
+                }, 0);
+        assertTrue(ops.contains("io/github/mcbridge/shim/forge/LegacyCapabilitiesAndRegistryBridge.typedInstanceIsHolder(Lnet/minecraft/core/TypedInstance;Lnet/minecraft/core/Holder;)Z"),
+                "Got: " + ops);
+
+        // 3. RenderLivingEvent 6-arg constructor
+        var pose = new com.mojang.blaze3d.vertex.PoseStack();
+        var buf = LegacyClientShims.MultiBufferSource.immediate(null);
+        var preEvent = new io.github.mcbridge.shim.forge.LegacyClientEventsBridge.RenderLivingEvent.Pre(null, null, 0.5F, pose, buf, 240);
+        assertEquals(0.5F, preEvent.getPartialTick(), 0.0001F);
+        assertEquals(240, preEvent.getPackedLight());
+        assertSame(pose, preEvent.getPoseStack());
+        assertSame(buf, preEvent.getMultiBufferSource());
     }
 
     private static byte[] buildSubscriberClass(

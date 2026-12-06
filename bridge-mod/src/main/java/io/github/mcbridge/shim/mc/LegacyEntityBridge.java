@@ -1872,10 +1872,10 @@ public final class LegacyEntityBridge {
                 : net.minecraft.core.NonNullList.withSize(1, ItemStack.EMPTY);
     }
 
-    private static final java.util.Map<Entity, net.minecraft.nbt.CompoundTag> PERSISTENT_DATA =
-            java.util.Collections.synchronizedMap(new java.util.WeakHashMap<>());
-    private static final java.util.Map<Entity, net.minecraft.core.BlockPos> PORTAL_ENTRANCE_POS =
-            java.util.Collections.synchronizedMap(new java.util.WeakHashMap<>());
+    private static final io.github.mcbridge.shim.WeakIdentityMap<Entity, net.minecraft.nbt.CompoundTag> PERSISTENT_DATA =
+            new io.github.mcbridge.shim.WeakIdentityMap<>();
+    private static final io.github.mcbridge.shim.WeakIdentityMap<Entity, net.minecraft.core.BlockPos> PORTAL_ENTRANCE_POS =
+            new io.github.mcbridge.shim.WeakIdentityMap<>();
 
     public static net.minecraft.nbt.CompoundTag getPersistentData(Entity entity) {
         if (entity == null) {
@@ -1898,12 +1898,12 @@ public final class LegacyEntityBridge {
         }
     }
 
-    private static final java.util.Map<Entity, Boolean> ENTITY_NO_CULLING =
-            java.util.Collections.synchronizedMap(new java.util.WeakHashMap<>());
-    private static final java.util.Map<Entity, Double> ENTITY_LERP_X_ROT =
-            java.util.Collections.synchronizedMap(new java.util.WeakHashMap<>());
-    private static final java.util.Map<Entity, Double> ENTITY_LERP_Y_ROT =
-            java.util.Collections.synchronizedMap(new java.util.WeakHashMap<>());
+    private static final io.github.mcbridge.shim.WeakIdentityMap<Entity, Boolean> ENTITY_NO_CULLING =
+            new io.github.mcbridge.shim.WeakIdentityMap<>();
+    private static final io.github.mcbridge.shim.WeakIdentityMap<Entity, Double> ENTITY_LERP_X_ROT =
+            new io.github.mcbridge.shim.WeakIdentityMap<>();
+    private static final io.github.mcbridge.shim.WeakIdentityMap<Entity, Double> ENTITY_LERP_Y_ROT =
+            new io.github.mcbridge.shim.WeakIdentityMap<>();
 
     public static boolean isEntitySwinging(Entity entity) {
         return entity instanceof LivingEntity le && le.isSwinging();
