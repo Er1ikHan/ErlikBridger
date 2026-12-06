@@ -5446,20 +5446,42 @@ public final class BridgeMappingsRegistry {
                 "(Lnet/minecraft/client/KeyMapping;I)Z", false
         );
 
-        // v35: RegistryAccess / HolderLookup.Provider, JigsawBlock, ServerLevel.getStructureManager, CompoundTag & ListTag
+        // v35 / v70: RegistryAccess / HolderLookup.Provider, JigsawBlock, ServerLevel.getStructureManager, CompoundTag & ListTag
         String rkArgDesc = "Lnet/minecraft/resources/ResourceKey;";
         for (String raOwner : new String[]{
                 "net/minecraft/core/RegistryAccess",
                 "net/minecraft/core/RegistryAccess$Frozen"
         }) {
             registerMethod(raOwner, "registryOrThrow", "(" + rkArgDesc + ")Lnet/minecraft/core/Registry;",
-                    Opcodes.INVOKEINTERFACE, raOwner, "lookupOrThrow", "(" + rkArgDesc + ")Lnet/minecraft/core/Registry;", true);
+                    Opcodes.INVOKESTATIC, wg, "lookupRegistryOrThrow",
+                    "(Lnet/minecraft/core/RegistryAccess;" + rkArgDesc + ")Lnet/minecraft/core/Registry;", false);
+            registerMethod(raOwner, "lookupOrThrow", "(" + rkArgDesc + ")Lnet/minecraft/core/Registry;",
+                    Opcodes.INVOKESTATIC, wg, "lookupRegistryOrThrow",
+                    "(Lnet/minecraft/core/RegistryAccess;" + rkArgDesc + ")Lnet/minecraft/core/Registry;", false);
             registerMethod(raOwner, "registry", "(" + rkArgDesc + ")Ljava/util/Optional;",
-                    Opcodes.INVOKEINTERFACE, raOwner, "lookup", "(" + rkArgDesc + ")Ljava/util/Optional;", true);
+                    Opcodes.INVOKESTATIC, wg, "lookupRegistry",
+                    "(Lnet/minecraft/core/RegistryAccess;" + rkArgDesc + ")Ljava/util/Optional;", false);
+            registerMethod(raOwner, "lookup", "(" + rkArgDesc + ")Ljava/util/Optional;",
+                    Opcodes.INVOKESTATIC, wg, "lookupRegistry",
+                    "(Lnet/minecraft/core/RegistryAccess;" + rkArgDesc + ")Ljava/util/Optional;", false);
             registerMethod(raOwner, "holderOrThrow", "(" + rkArgDesc + ")Lnet/minecraft/core/Holder;",
                     Opcodes.INVOKESTATIC, wg, "getProviderHolderOrThrow",
                     "(Lnet/minecraft/core/HolderGetter$Provider;" + rkArgDesc + ")Lnet/minecraft/core/Holder;", false);
         }
+        registerMethod("net/minecraft/core/HolderLookup$Provider", "lookupOrThrow",
+                "(" + rkArgDesc + ")Lnet/minecraft/core/HolderLookup$RegistryLookup;",
+                Opcodes.INVOKESTATIC, wg, "lookupProviderOrThrow",
+                "(Lnet/minecraft/core/HolderLookup$Provider;" + rkArgDesc + ")Lnet/minecraft/core/HolderLookup$RegistryLookup;", false);
+        registerMethod("net/minecraft/core/HolderLookup$Provider", "lookup", "(" + rkArgDesc + ")Ljava/util/Optional;",
+                Opcodes.INVOKESTATIC, wg, "lookupProvider",
+                "(Lnet/minecraft/core/HolderLookup$Provider;" + rkArgDesc + ")Ljava/util/Optional;", false);
+        registerMethod("net/minecraft/core/HolderGetter$Provider", "lookupOrThrow",
+                "(" + rkArgDesc + ")Lnet/minecraft/core/HolderGetter;",
+                Opcodes.INVOKESTATIC, wg, "lookupGetterOrThrow",
+                "(Lnet/minecraft/core/HolderGetter$Provider;" + rkArgDesc + ")Lnet/minecraft/core/HolderGetter;", false);
+        registerMethod("net/minecraft/core/HolderGetter$Provider", "lookup", "(" + rkArgDesc + ")Ljava/util/Optional;",
+                Opcodes.INVOKESTATIC, wg, "lookupGetter",
+                "(Lnet/minecraft/core/HolderGetter$Provider;" + rkArgDesc + ")Ljava/util/Optional;", false);
         registerMethod("net/minecraft/core/HolderLookup$Provider", "holder", "(" + rkArgDesc + ")Ljava/util/Optional;",
                 Opcodes.INVOKEINTERFACE, "net/minecraft/core/HolderLookup$Provider", "get", "(" + rkArgDesc + ")Ljava/util/Optional;", true);
         registerMethod("net/minecraft/core/HolderLookup$Provider", "holderOrThrow", "(" + rkArgDesc + ")Lnet/minecraft/core/Holder;",

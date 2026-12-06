@@ -3529,7 +3529,7 @@ class DiscoveryHookAndShimsTest {
     @Test
     @SuppressWarnings({"unchecked", "rawtypes"})
     void v50AndHolderSetAndLiveGameplayLinksWork() throws Exception {
-        assertEquals("69", io.github.mcbridge.transform.ModJarTransformer.BRIDGE_FORMAT_VERSION);
+        assertEquals("70", io.github.mcbridge.transform.ModJarTransformer.BRIDGE_FORMAT_VERSION);
 
         net.minecraft.SharedConstants.tryDetectVersion();
         net.minecraft.server.Bootstrap.bootStrap();
@@ -4158,7 +4158,7 @@ class DiscoveryHookAndShimsTest {
 
     @Test
     void v56PayloadRegistrarEntityJoinLoadedFromDiskAndModelManagerAtlasWork() throws Exception {
-        assertEquals("69", io.github.mcbridge.transform.ModJarTransformer.BRIDGE_FORMAT_VERSION);
+        assertEquals("70", io.github.mcbridge.transform.ModJarTransformer.BRIDGE_FORMAT_VERSION);
 
         // 1. EntityJoinLevelEvent exposes loadedFromDisk() with 2-arg and 3-arg constructors
         io.github.mcbridge.shim.forge.LegacyGameplayEventsBridge.EntityJoinLevelEvent defaultJoin =
@@ -4254,7 +4254,7 @@ class DiscoveryHookAndShimsTest {
 
     @Test
     void v57FaunaEngineAndBookOfDragonsEntityFieldsLifecycleOrderAndTextureShimsWork() throws Exception {
-        assertEquals("69", io.github.mcbridge.transform.ModJarTransformer.BRIDGE_FORMAT_VERSION);
+        assertEquals("70", io.github.mcbridge.transform.ModJarTransformer.BRIDGE_FORMAT_VERSION);
 
         // 1. FMLCommonSetupEvent must fire BEFORE RegisterPayloadHandlersEvent, and PayloadRegistrar.executesOn(HandlerThread) must work
         String modId = "test_v57_order";
@@ -4394,7 +4394,7 @@ class DiscoveryHookAndShimsTest {
 
     @Test
     void v58MowzieAndGlobalAccessWidenerAndShimsWork() throws Exception {
-        assertEquals("69", io.github.mcbridge.transform.ModJarTransformer.BRIDGE_FORMAT_VERSION);
+        assertEquals("70", io.github.mcbridge.transform.ModJarTransformer.BRIDGE_FORMAT_VERSION);
 
         // 1. NbtUtils UUID & BlockPos round-trips
         java.util.UUID id = java.util.UUID.fromString("12345678-1234-5678-9abc-def012345678");
@@ -4488,7 +4488,7 @@ class DiscoveryHookAndShimsTest {
 
     @Test
     void v59BookOfDragonsCoreFaunaUnpackAtlasSplitAndAlexsMobsRenderTypesWork() throws Exception {
-        assertEquals("69", io.github.mcbridge.transform.ModJarTransformer.BRIDGE_FORMAT_VERSION);
+        assertEquals("70", io.github.mcbridge.transform.ModJarTransformer.BRIDGE_FORMAT_VERSION);
 
         // 1. migrateItemAtlasSourcesFromBlocksJson moves trims/items/* to items.json & keeps gui/* in blocks.json
         java.util.Map<String, byte[]> ratsEntries = new java.util.LinkedHashMap<>();
@@ -4585,7 +4585,7 @@ class DiscoveryHookAndShimsTest {
 
     @Test
     void v60TemptRangeUpsideDownLegacyModelRenderAndClientShimsWork() throws Exception {
-        assertEquals("69", io.github.mcbridge.transform.ModJarTransformer.BRIDGE_FORMAT_VERSION);
+        assertEquals("70", io.github.mcbridge.transform.ModJarTransformer.BRIDGE_FORMAT_VERSION);
 
         // 1. Legacy 8-arg renderToBuffer dispatch + re-entrancy guard when calling renderModelToBuffer (super)
         var emptyPart = new net.minecraft.client.model.geom.ModelPart(java.util.List.of(), java.util.Map.of());
@@ -4758,7 +4758,7 @@ class DiscoveryHookAndShimsTest {
 
     @Test
     void v61UmvuthiCanAttackCapeLayerShaderTexAndMixinInterfacePruningWork() throws Exception {
-        assertEquals("69", io.github.mcbridge.transform.ModJarTransformer.BRIDGE_FORMAT_VERSION);
+        assertEquals("70", io.github.mcbridge.transform.ModJarTransformer.BRIDGE_FORMAT_VERSION);
 
         // 1. ItemInHandRenderer 7-arg renderItem & rsSetShaderTexture(int, int)
         var ihr = new io.github.mcbridge.shim.mc.LegacyClientShims.ItemInHandRenderer();
@@ -4982,7 +4982,7 @@ class DiscoveryHookAndShimsTest {
 
     @Test
     void v62PrunedInterfaceRelocationPoseStackEntityModelFieldsAndPortalBiomeFixesWork() throws Exception {
-        assertEquals("69", ModJarTransformer.BRIDGE_FORMAT_VERSION);
+        assertEquals("70", ModJarTransformer.BRIDGE_FORMAT_VERSION);
         BridgeMappingsRegistry reg = new BridgeMappingsRegistry();
 
         // 1. PoseStack & PoseStack$Pose Matrix4f / Quaternionf redirects
@@ -5222,7 +5222,7 @@ class DiscoveryHookAndShimsTest {
 
     @Test
     void v63PrunesActiveMixinWithUnguardedCastToPrunedInterface() throws Exception {
-        assertEquals("69", ModJarTransformer.BRIDGE_FORMAT_VERSION);
+        assertEquals("70", ModJarTransformer.BRIDGE_FORMAT_VERSION);
         BridgeMappingsRegistry reg = new BridgeMappingsRegistry();
         Path tmpRoot = Files.createTempDirectory("v63-dep-prune");
         try {
@@ -5342,7 +5342,7 @@ class DiscoveryHookAndShimsTest {
 
     @Test
     void v64NeutralMobNativeImageStructureAndRendererRedirectsWork() {
-        assertEquals("69", ModJarTransformer.BRIDGE_FORMAT_VERSION);
+        assertEquals("70", ModJarTransformer.BRIDGE_FORMAT_VERSION);
         int argb = 0xAA112233;
         int abgr = (argb & 0xFF00FF00) | ((argb & 0x00FF0000) >>> 16) | ((argb & 0x000000FF) << 16);
         assertEquals(0xAA332211, abgr);
@@ -5544,7 +5544,7 @@ class DiscoveryHookAndShimsTest {
 
     @Test
     void v65TreePlacersAndMaterialRulesBridgesWork() {
-        assertEquals("69", ModJarTransformer.BRIDGE_FORMAT_VERSION);
+        assertEquals("70", ModJarTransformer.BRIDGE_FORMAT_VERSION);
 
         BridgeMappingsRegistry reg = new BridgeMappingsRegistry();
         ClassHierarchyIndex hierarchy = new ClassHierarchyIndex(DiscoveryHookAndShimsTest.class.getClassLoader());
@@ -5691,7 +5691,7 @@ class DiscoveryHookAndShimsTest {
 
     @Test
     void v66PersistenceHumanoidFieldsComponentsTwilightWorldgenAndSpawnerCategoriesWork() throws Exception {
-        assertEquals("69", ModJarTransformer.BRIDGE_FORMAT_VERSION);
+        assertEquals("70", ModJarTransformer.BRIDGE_FORMAT_VERSION);
 
         // 1. Legacy entity NBT method finder finds subclass overrides and skips vanilla/bridge classes
         class DummyVanillaBase {
@@ -5906,7 +5906,7 @@ class DiscoveryHookAndShimsTest {
 
     @Test
     void v67RenderStateTwilightWorldgenAndVillageLifecycleWork() {
-        assertEquals("69", ModJarTransformer.BRIDGE_FORMAT_VERSION);
+        assertEquals("70", ModJarTransformer.BRIDGE_FORMAT_VERSION);
 
         // 1. ArmedEntityRenderState / HumanoidRenderState runtime shims (attackTime, attackArm, swingAnimationType, partialTick, Gui heights)
         var hrs = new net.minecraft.client.renderer.entity.state.HumanoidRenderState();
@@ -6037,7 +6037,7 @@ class DiscoveryHookAndShimsTest {
 
     @Test
     void v68ItemEnchantmentDensitySamplingEntityNamesAndRenderLayerWork() {
-        assertEquals("69", ModJarTransformer.BRIDGE_FORMAT_VERSION);
+        assertEquals("70", ModJarTransformer.BRIDGE_FORMAT_VERSION);
 
         // 1. ItemStack.getEnchantmentLevel & supportsEnchantment null/empty safety
         assertEquals(0, LegacyToolAndArmorItems.itemStackGetEnchantmentLevel(net.minecraft.world.item.ItemStack.EMPTY, null));
@@ -6173,7 +6173,7 @@ class DiscoveryHookAndShimsTest {
 
     @Test
     void v69SubmitNameTagAndMovingBlockWork() {
-        assertEquals("69", ModJarTransformer.BRIDGE_FORMAT_VERSION);
+        assertEquals("70", ModJarTransformer.BRIDGE_FORMAT_VERSION);
 
         LegacyClientShims.submitNameTagLegacy(null, null, null, 0, null, false, 0, 0.0D, null);
         LegacyClientShims.submitMovingBlockLegacy(null, null, null);
@@ -6238,6 +6238,149 @@ class DiscoveryHookAndShimsTest {
 
         assertTrue(ops.contains("io/github/mcbridge/shim/mc/LegacyClientShims.submitNameTagLegacy(Lnet/minecraft/client/renderer/OrderedSubmitNodeCollector;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/world/phys/Vec3;ILnet/minecraft/network/chat/Component;ZIDLnet/minecraft/client/renderer/state/level/CameraRenderState;)V"), "Got: " + ops);
         assertTrue(ops.contains("io/github/mcbridge/shim/mc/LegacyClientShims.submitMovingBlockLegacy(Lnet/minecraft/client/renderer/OrderedSubmitNodeCollector;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/block/MovingBlockRenderState;)V"), "Got: " + ops);
+    }
+
+    @Test
+    void v70CommonHooksDeferredHolderTagsAndConfiguredFeatureLookupWork() throws Exception {
+        assertEquals("70", ModJarTransformer.BRIDGE_FORMAT_VERSION);
+        net.minecraft.server.Bootstrap.bootStrap();
+
+        // 1. CommonHooks shims (including Vampirism Hunter crossbow getProjectile)
+        net.minecraft.world.item.ItemStack arrow = new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.ARROW);
+        assertSame(arrow, LegacyCapabilitiesAndRegistryBridge.CommonHooks.getProjectile(null, net.minecraft.world.item.ItemStack.EMPTY, arrow));
+        assertSame(net.minecraft.world.item.ItemStack.EMPTY,
+                LegacyCapabilitiesAndRegistryBridge.CommonHooks.getProjectile(null, net.minecraft.world.item.ItemStack.EMPTY, null));
+        assertEquals(0, LegacyCapabilitiesAndRegistryBridge.CommonHooks.getLootingLevel(null, null, null));
+        assertFalse(LegacyCapabilitiesAndRegistryBridge.CommonHooks.onLivingDrops(null, null, java.util.List.of(), 0, false));
+        LegacyCapabilitiesAndRegistryBridge.CommonHooks.onLivingJump(null);
+        LegacyCapabilitiesAndRegistryBridge.CommonHooks.validateComponent(null);
+        assertNull(LegacyCapabilitiesAndRegistryBridge.CommonHooks.onInteractEntityAt(null, null, null, null));
+        assertTrue(LegacyCapabilitiesAndRegistryBridge.CommonHooks.onPlayerAttackTarget(null, null));
+        assertFalse(LegacyCapabilitiesAndRegistryBridge.CommonHooks.onLivingDeath(null, null));
+        assertTrue(LegacyCapabilitiesAndRegistryBridge.CommonHooks.canCropGrow(null, net.minecraft.core.BlockPos.ZERO, null, true));
+        assertFalse(LegacyCapabilitiesAndRegistryBridge.CommonHooks.canCropGrow(null, net.minecraft.core.BlockPos.ZERO, null, false));
+        LegacyCapabilitiesAndRegistryBridge.CommonHooks.fireCropGrowPost(null, net.minecraft.core.BlockPos.ZERO, null);
+        assertNotNull(LegacyCapabilitiesAndRegistryBridge.CommonHooks.resolveLookup(net.minecraft.core.registries.Registries.ITEM));
+
+        // 2. Standalone DeferredHolder lazily resolves registryHolder, getDelegate, tags, and HolderSet membership
+        net.minecraft.resources.ResourceKey<net.minecraft.core.Registry<String>> factionRegKey =
+                net.minecraft.resources.ResourceKey.createRegistryKey(
+                        net.minecraft.resources.Identifier.fromNamespaceAndPath("v70_test", "faction"));
+        @SuppressWarnings("unchecked")
+        net.minecraft.core.MappedRegistry<String> customReg =
+                (net.minecraft.core.MappedRegistry<String>) new LegacyModBusEventsBridge.RegistryBuilder<>(factionRegKey)
+                        .sync(true)
+                        .create();
+        var defReg = LegacyDeferredRegisterBridge.DeferredRegister.create(factionRegKey, "v70_test");
+        var ownedVamp = defReg.register("vampire", () -> "vampire_val");
+        var ownedHunt = defReg.register("hunter", () -> "hunter_val");
+        defReg.register(LegacyEventBusBridge.getOrCreateModBus("v70_faction_test"));
+        LegacyDeferredRegisterBridge.DeferredRegister.flushPending(LegacyEventBusBridge.getOrCreateModBus("v70_faction_test"));
+
+        net.minecraft.tags.TagKey<String> notNeutralTag = net.minecraft.tags.TagKey.create(
+                factionRegKey, net.minecraft.resources.Identifier.fromNamespaceAndPath("v70_test", "not_neutral"));
+        var vampRef = customReg.getOrThrow(ownedVamp.getKey());
+        var huntRef = customReg.getOrThrow(ownedHunt.getKey());
+        customReg.bindTags(java.util.Map.of(notNeutralTag, java.util.List.of(vampRef, huntRef)));
+        customReg.freeze();
+
+        var standaloneVamp = LegacyDeferredRegisterBridge.DeferredHolder.<String, String>create(
+                net.minecraft.resources.Identifier.fromNamespaceAndPath("v70_test", "vampire"), factionRegKey, "v70_test");
+        var standaloneHunt = LegacyDeferredRegisterBridge.DeferredHolder.<String, String>create(
+                net.minecraft.resources.Identifier.fromNamespaceAndPath("v70_test", "hunter"), factionRegKey, "v70_test");
+        assertSame(vampRef, standaloneVamp.getDelegate());
+        assertSame(huntRef, standaloneHunt.getDelegate());
+        assertTrue(standaloneVamp.is(notNeutralTag));
+        assertTrue(standaloneHunt.is(notNeutralTag));
+        assertTrue(standaloneVamp.tags().anyMatch(notNeutralTag::equals));
+
+        var targetsForHunter = new LegacyCapabilitiesAndRegistryBridge.AndHolderSet<>(
+                customReg.getOrThrow(notNeutralTag),
+                new LegacyCapabilitiesAndRegistryBridge.NotHolderSet<>(customReg, net.minecraft.core.HolderSet.direct(huntRef))
+        );
+        assertTrue(targetsForHunter.contains(standaloneVamp.getDelegate()));
+        assertTrue(targetsForHunter.contains(standaloneVamp));
+        assertFalse(targetsForHunter.contains(standaloneHunt.getDelegate()));
+        assertFalse(targetsForHunter.contains(standaloneHunt));
+
+        // 3. ConfiguredFeature compatibility registry + RegistryAccess bytecode rewrite
+        net.minecraft.core.MappedRegistry<net.minecraft.world.level.levelgen.feature.Feature> featReg =
+                new net.minecraft.core.MappedRegistry<>(net.minecraft.core.registries.Registries.FEATURE, com.mojang.serialization.Lifecycle.stable(), false);
+        net.minecraft.world.level.levelgen.feature.Feature dummyFeat = new net.minecraft.world.level.levelgen.feature.Feature() {
+            @Override
+            public com.mojang.serialization.MapCodec<? extends net.minecraft.world.level.levelgen.feature.Feature> codec() {
+                return com.mojang.serialization.MapCodec.unit(this);
+            }
+
+            @Override
+            public boolean place(
+                    net.minecraft.world.level.WorldGenLevel lvl,
+                    net.minecraft.world.level.chunk.ChunkGenerator gen,
+                    net.minecraft.util.RandomSource rand,
+                    net.minecraft.core.BlockPos pos
+            ) {
+                return true;
+            }
+        };
+        net.minecraft.resources.ResourceKey<net.minecraft.world.level.levelgen.feature.Feature> realFeatKey =
+                net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.FEATURE,
+                        net.minecraft.resources.Identifier.fromNamespaceAndPath("twilightforest", "canopy_tree"));
+        featReg.register(realFeatKey, dummyFeat, net.minecraft.core.RegistrationInfo.BUILT_IN);
+        net.minecraft.core.RegistryAccess.Frozen featAccess = new net.minecraft.core.RegistryAccess.ImmutableRegistryAccess(
+                java.util.List.of(featReg)).freeze();
+        net.minecraft.core.Registry<LegacyWorldgenAndDataBridge.ConfiguredFeature<?, ?>> cfReg =
+                LegacyWorldgenAndDataBridge.lookupRegistryOrThrow(featAccess, LegacyWorldgenAndDataBridge.CONFIGURED_FEATURE_REGISTRY);
+        assertNotNull(cfReg);
+        net.minecraft.resources.ResourceKey<LegacyWorldgenAndDataBridge.ConfiguredFeature<?, ?>> canopyKey =
+                net.minecraft.resources.ResourceKey.create(LegacyWorldgenAndDataBridge.CONFIGURED_FEATURE_REGISTRY,
+                        net.minecraft.resources.Identifier.fromNamespaceAndPath("twilightforest", "canopy_tree"));
+        var wrappedTree = cfReg.get(canopyKey).orElseThrow().value();
+        assertSame(dummyFeat, wrappedTree.feature());
+        assertTrue(wrappedTree.place(null, null, null, net.minecraft.core.BlockPos.ZERO));
+        net.minecraft.resources.ResourceKey<LegacyWorldgenAndDataBridge.ConfiguredFeature<?, ?>> missingTreeKey =
+                net.minecraft.resources.ResourceKey.create(LegacyWorldgenAndDataBridge.CONFIGURED_FEATURE_REGISTRY,
+                        net.minecraft.resources.Identifier.fromNamespaceAndPath("twilightforest", "missing_tree"));
+        var missingTree = cfReg.get(missingTreeKey).orElseThrow().value();
+        assertFalse(missingTree.place(null, null, null, net.minecraft.core.BlockPos.ZERO));
+
+        BridgeMappingsRegistry reg = new BridgeMappingsRegistry();
+        ClassHierarchyIndex hierarchy = new ClassHierarchyIndex(DiscoveryHookAndShimsTest.class.getClassLoader());
+        ClassTransformPipeline pipeline = new ClassTransformPipeline(reg, hierarchy);
+        String callerCls = "com/example/v70/V70LookupCaller";
+        org.objectweb.asm.ClassWriter cw = new org.objectweb.asm.ClassWriter(org.objectweb.asm.ClassWriter.COMPUTE_MAXS);
+        cw.visit(org.objectweb.asm.Opcodes.V17, org.objectweb.asm.Opcodes.ACC_PUBLIC, callerCls, null, "java/lang/Object", null);
+        var mv = cw.visitMethod(org.objectweb.asm.Opcodes.ACC_PUBLIC | org.objectweb.asm.Opcodes.ACC_STATIC,
+                "getCfg",
+                "(Lnet/minecraft/core/RegistryAccess;Lnet/minecraft/resources/ResourceKey;)Lnet/minecraft/core/Registry;",
+                null, null);
+        mv.visitCode();
+        mv.visitVarInsn(org.objectweb.asm.Opcodes.ALOAD, 0);
+        mv.visitVarInsn(org.objectweb.asm.Opcodes.ALOAD, 1);
+        mv.visitMethodInsn(org.objectweb.asm.Opcodes.INVOKEINTERFACE,
+                "net/minecraft/core/RegistryAccess",
+                "lookupOrThrow",
+                "(Lnet/minecraft/resources/ResourceKey;)Lnet/minecraft/core/Registry;",
+                true);
+        mv.visitInsn(org.objectweb.asm.Opcodes.ARETURN);
+        mv.visitMaxs(2, 2);
+        mv.visitEnd();
+        cw.visitEnd();
+
+        var ops = new java.util.ArrayList<String>();
+        new org.objectweb.asm.ClassReader(pipeline.transformClass(cw.toByteArray()).bytes())
+                .accept(new org.objectweb.asm.ClassVisitor(org.objectweb.asm.Opcodes.ASM9) {
+                    @Override
+                    public org.objectweb.asm.MethodVisitor visitMethod(int a, String n, String d, String s, String[] e) {
+                        return new org.objectweb.asm.MethodVisitor(org.objectweb.asm.Opcodes.ASM9) {
+                            @Override
+                            public void visitMethodInsn(int op, String o, String mn, String md, boolean itf) {
+                                ops.add(o + "." + mn + md);
+                            }
+                        };
+                    }
+                }, 0);
+        assertTrue(ops.contains("io/github/mcbridge/shim/mc/LegacyWorldgenAndDataBridge.lookupRegistryOrThrow(Lnet/minecraft/core/RegistryAccess;Lnet/minecraft/resources/ResourceKey;)Lnet/minecraft/core/Registry;"),
+                "Got: " + ops);
     }
 
     private static byte[] buildSubscriberClass(

@@ -1294,6 +1294,93 @@ public final class LegacyCapabilitiesAndRegistryBridge {
         ) {
             return new LegacyGameplayEventsBridge.LivingKnockBackEvent(target, strength, ratioX, ratioZ);
         }
+
+        public static ItemStack getProjectile(
+                net.minecraft.world.entity.LivingEntity entity,
+                ItemStack shootable,
+                ItemStack projectileStack
+        ) {
+            return projectileStack != null ? projectileStack : ItemStack.EMPTY;
+        }
+
+        public static int getLootingLevel(
+                Entity target,
+                Entity killer,
+                net.minecraft.world.damagesource.DamageSource cause
+        ) {
+            return 0;
+        }
+
+        public static boolean onLivingDrops(
+                net.minecraft.world.entity.LivingEntity entity,
+                net.minecraft.world.damagesource.DamageSource source,
+                Collection<?> drops,
+                int lootingLevel,
+                boolean recentlyHit
+        ) {
+            return false;
+        }
+
+        public static void onLivingJump(net.minecraft.world.entity.LivingEntity entity) {}
+
+        public static void validateComponent(Object component) {}
+
+        public static net.minecraft.world.InteractionResult onInteractEntityAt(
+                Player player,
+                Entity target,
+                net.minecraft.world.phys.Vec3 vec,
+                net.minecraft.world.InteractionHand hand
+        ) {
+            return null;
+        }
+
+        public static boolean onPlayerAttackTarget(Player player, Entity target) {
+            return true;
+        }
+
+        @SuppressWarnings({"unchecked", "rawtypes"})
+        public static <T> net.minecraft.core.HolderLookup.RegistryLookup<T> resolveLookup(ResourceKey<? extends Registry<T>> key) {
+            if (key == null) {
+                return null;
+            }
+            try {
+                Registry<?> root = BuiltInRegistries.REGISTRY;
+                if (root != null) {
+                    Object found = root.getValue(key.identifier());
+                    if (found instanceof net.minecraft.core.HolderLookup.RegistryLookup<?> rl) {
+                        return (net.minecraft.core.HolderLookup.RegistryLookup<T>) rl;
+                    }
+                }
+            } catch (Throwable ignored) {
+            }
+            Registry<?> custom = LegacyModBusEventsBridge.RegistryBuilder.customRegistry(key);
+            if (custom instanceof net.minecraft.core.HolderLookup.RegistryLookup<?> rl) {
+                return (net.minecraft.core.HolderLookup.RegistryLookup<T>) rl;
+            }
+            return null;
+        }
+
+        public static boolean onLivingDeath(
+                net.minecraft.world.entity.LivingEntity entity,
+                net.minecraft.world.damagesource.DamageSource source
+        ) {
+            return false;
+        }
+
+        public static boolean canCropGrow(
+                net.minecraft.world.level.Level level,
+                BlockPos pos,
+                BlockState state,
+                boolean def
+        ) {
+            return def;
+        }
+
+        public static void fireCropGrowPost(
+                net.minecraft.world.level.Level level,
+                BlockPos pos,
+                BlockState state
+        ) {}
     }
 
     public static final class NeoForgeMod {
@@ -1978,8 +2065,9 @@ public final class LegacyCapabilitiesAndRegistryBridge {
             if (values.isEmpty() || holder == null) {
                 return false;
             }
+            net.minecraft.core.Holder<T> effective = getHolderDelegate(holder);
             for (net.minecraft.core.HolderSet<T> hs : values) {
-                if (hs == null || !hs.contains(holder)) {
+                if (hs == null || !hs.contains(effective)) {
                     return false;
                 }
             }
@@ -2031,7 +2119,11 @@ public final class LegacyCapabilitiesAndRegistryBridge {
 
         @Override
         public boolean contains(net.minecraft.core.Holder<T> holder) {
-            return excluded == null || !excluded.contains(holder);
+            if (excluded == null || holder == null) {
+                return true;
+            }
+            net.minecraft.core.Holder<T> effective = getHolderDelegate(holder);
+            return !excluded.contains(effective);
         }
 
         @Override

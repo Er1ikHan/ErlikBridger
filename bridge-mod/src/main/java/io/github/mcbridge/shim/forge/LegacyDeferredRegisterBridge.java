@@ -168,6 +168,7 @@ public final class LegacyDeferredRegisterBridge {
         public T value() {
             T v = this.boundValue;
             if (v != null) {
+                resolveRegistryHolder();
                 ensureItemComponentsBound(this.id, v, this.registryHolder);
                 return v;
             }
@@ -178,7 +179,8 @@ public final class LegacyDeferredRegisterBridge {
                     if (looked != null) {
                         v = (T) looked;
                         this.boundValue = v;
-                        ensureItemComponentsBound(this.id, v, null);
+                        resolveRegistryHolder();
+                        ensureItemComponentsBound(this.id, v, this.registryHolder);
                         return v;
                     }
                 } catch (Throwable ignored) {
@@ -187,6 +189,7 @@ public final class LegacyDeferredRegisterBridge {
             if (factory != null) {
                 realizeAndBind(reg);
                 if (this.boundValue != null) {
+                    resolveRegistryHolder();
                     ensureItemComponentsBound(this.id, this.boundValue, this.registryHolder);
                     return this.boundValue;
                 }
@@ -196,7 +199,8 @@ public final class LegacyDeferredRegisterBridge {
                 T backingVal = (T) backing.value();
                 if (backingVal != null) {
                     this.boundValue = backingVal;
-                    ensureItemComponentsBound(this.id, backingVal, null);
+                    resolveRegistryHolder();
+                    ensureItemComponentsBound(this.id, backingVal, this.registryHolder);
                     return backingVal;
                 }
             }
@@ -931,8 +935,42 @@ public final class LegacyDeferredRegisterBridge {
         }
 
         @SuppressWarnings("unchecked")
+        private Holder<R> resolveRegistryHolder() {
+            Holder<R> rh = this.registryHolder;
+            if (rh != null) {
+                return rh;
+            }
+            Registry<R> reg = resolveBuiltinRegistry(registryKey);
+            if (reg != null) {
+                try {
+                    Optional<? extends Holder<R>> found = key != null
+                            ? (Optional<? extends Holder<R>>) (Optional<?>) reg.get((ResourceKey<R>) key)
+                            : reg.get(id);
+                    if (found != null && found.isPresent()) {
+                        Holder<R> resolved = found.get();
+                        this.registryHolder = resolved;
+                        return resolved;
+                    }
+                } catch (Throwable ignored) {
+                }
+            }
+            if (registryKey != null && id != null) {
+                DeferredHolder<?, ?> backing = KNOWN_VALUE_HOLDERS.get(knownHolderKey(registryKey, id));
+                if (backing != null && backing != this) {
+                    Holder<?> backingHolder = backing.resolveRegistryHolder();
+                    if (backingHolder != null) {
+                        Holder<R> resolved = (Holder<R>) backingHolder;
+                        this.registryHolder = resolved;
+                        return resolved;
+                    }
+                }
+            }
+            return null;
+        }
+
+        @SuppressWarnings("unchecked")
         public Holder<R> getDelegate() {
-            Holder<R> rh = registryHolder;
+            Holder<R> rh = resolveRegistryHolder();
             if (rh != null) {
                 return rh;
             }
@@ -941,7 +979,7 @@ public final class LegacyDeferredRegisterBridge {
 
         @SuppressWarnings("unchecked")
         public Optional<Holder<R>> getHolder() {
-            Holder<R> rh = registryHolder;
+            Holder<R> rh = resolveRegistryHolder();
             if (rh != null) {
                 return Optional.of(rh);
             }
@@ -960,7 +998,7 @@ public final class LegacyDeferredRegisterBridge {
         @Override
         @SuppressWarnings("unchecked")
         public boolean areComponentsBound() {
-            Holder<R> rh = registryHolder;
+            Holder<R> rh = resolveRegistryHolder();
             return rh != null && ((Holder<T>) rh).areComponentsBound();
         }
 
@@ -983,7 +1021,7 @@ public final class LegacyDeferredRegisterBridge {
         @Override
         @SuppressWarnings("unchecked")
         public boolean is(TagKey<T> tag) {
-            Holder<R> rh = registryHolder;
+            Holder<R> rh = resolveRegistryHolder();
             return rh != null && ((Holder<T>) rh).is(tag);
         }
 
@@ -1005,14 +1043,14 @@ public final class LegacyDeferredRegisterBridge {
         @Override
         @SuppressWarnings("unchecked")
         public Stream<TagKey<T>> tags() {
-            Holder<R> rh = registryHolder;
+            Holder<R> rh = resolveRegistryHolder();
             return rh != null ? ((Holder<T>) rh).tags() : Stream.empty();
         }
 
         @Override
         @SuppressWarnings("unchecked")
         public DataComponentMap components() {
-            Holder<R> rh = registryHolder;
+            Holder<R> rh = resolveRegistryHolder();
             return rh != null ? ((Holder<T>) rh).components() : DataComponentMap.EMPTY;
         }
 
@@ -1036,7 +1074,7 @@ public final class LegacyDeferredRegisterBridge {
         @Override
         @SuppressWarnings("unchecked")
         public boolean canSerializeIn(HolderOwner<T> owner) {
-            Holder<R> rh = registryHolder;
+            Holder<R> rh = resolveRegistryHolder();
             return rh == null || ((Holder<T>) rh).canSerializeIn(owner);
         }
 
@@ -1618,15 +1656,18 @@ public final class LegacyDeferredRegisterBridge {
         }
         try {
             Registry<?> root = BuiltInRegistries.REGISTRY;
-            if (root == null) {
-                return null;
-            }
-            Object found = root.getValue(registryKey.identifier());
-            if (found instanceof Registry<?> reg) {
-                return (Registry<R>) reg;
+            if (root != null) {
+                Object found = root.getValue(registryKey.identifier());
+                if (found instanceof Registry<?> reg) {
+                    return (Registry<R>) reg;
+                }
             }
         } catch (Throwable ignored) {
             // Outside MC bootstrap (e.g., standalone unit tests).
+        }
+        Registry<?> custom = LegacyModBusEventsBridge.RegistryBuilder.customRegistry(registryKey);
+        if (custom != null) {
+            return (Registry<R>) custom;
         }
         return null;
     }

@@ -5003,13 +5003,273 @@ public final class LegacyWorldgenAndDataBridge {
         return queryMinecraftModifierKey(2);
     }
 
-    // --- v35 RegistryAccess, JigsawBlock, CompoundTag & ListTag Compatibility ---
+    // --- v35 / v70 RegistryAccess, JigsawBlock, CompoundTag & ListTag Compatibility ---
+
+    private static final ConfiguredFeature<?, ?> NOOP_CONFIGURED_FEATURE =
+            new ConfiguredFeature<>(null, FeatureConfiguration.NONE);
+
+    private static final java.util.Map<Object, ConfiguredFeatureCompatRegistry> COMPAT_CONFIGURED_FEATURE_REGISTRIES =
+            java.util.Collections.synchronizedMap(new java.util.WeakHashMap<>());
+
+    @SuppressWarnings({"unchecked", "rawtypes"})
+    private static final class ConfiguredFeatureCompatRegistry extends net.minecraft.core.MappedRegistry<ConfiguredFeature<?, ?>> {
+        private final net.minecraft.core.HolderLookup.RegistryLookup<Feature> backingFeatures;
+
+        ConfiguredFeatureCompatRegistry(net.minecraft.core.HolderLookup.RegistryLookup<Feature> backingFeatures) {
+            super(
+                    (ResourceKey) CONFIGURED_FEATURE_REGISTRY,
+                    com.mojang.serialization.Lifecycle.stable(),
+                    false
+            );
+            this.backingFeatures = backingFeatures;
+            if (backingFeatures != null) {
+                try {
+                    backingFeatures.listElements().forEach(ref -> {
+                        if (ref != null && ref.isBound()) {
+                            registerEntry(ref.key().identifier(), ref.value());
+                        }
+                    });
+                } catch (Throwable ignored) {
+                }
+            }
+        }
+
+        private synchronized Holder.Reference<ConfiguredFeature<?, ?>> ensureEntry(Identifier id) {
+            if (id == null) {
+                return null;
+            }
+            Optional<Holder.Reference<ConfiguredFeature<?, ?>>> existing = super.get(id);
+            if (existing.isPresent()) {
+                return existing.get();
+            }
+            return registerEntry(id, resolveFeatureFromBacking(id));
+        }
+
+        private synchronized Holder.Reference<ConfiguredFeature<?, ?>> ensureEntry(ResourceKey<ConfiguredFeature<?, ?>> key) {
+            if (key == null) {
+                return null;
+            }
+            Optional<Holder.Reference<ConfiguredFeature<?, ?>>> existing = super.get(key);
+            if (existing.isPresent()) {
+                return existing.get();
+            }
+            return registerEntry(key.identifier(), resolveFeatureFromBacking(key.identifier()));
+        }
+
+        private Feature resolveFeatureFromBacking(Identifier id) {
+            if (backingFeatures == null || id == null) {
+                return null;
+            }
+            try {
+                ResourceKey<Feature> featKey = ResourceKey.create(net.minecraft.core.registries.Registries.FEATURE, id);
+                Optional<Holder.Reference<Feature>> found = backingFeatures.get(featKey);
+                if (found.isPresent() && found.get().isBound()) {
+                    return found.get().value();
+                }
+            } catch (Throwable ignored) {
+            }
+            return null;
+        }
+
+        private synchronized Holder.Reference<ConfiguredFeature<?, ?>> registerEntry(Identifier id, Feature feature) {
+            Optional<Holder.Reference<ConfiguredFeature<?, ?>>> existing = super.get(id);
+            if (existing.isPresent()) {
+                return existing.get();
+            }
+            ResourceKey<ConfiguredFeature<?, ?>> key = ResourceKey.create(CONFIGURED_FEATURE_REGISTRY, id);
+            ConfiguredFeature<?, ?> wrapped = feature != null
+                    ? new ConfiguredFeature<>(feature, FeatureConfiguration.NONE)
+                    : NOOP_CONFIGURED_FEATURE;
+            return super.register(key, wrapped, net.minecraft.core.RegistrationInfo.BUILT_IN);
+        }
+
+        @Override
+        public Optional<Holder.Reference<ConfiguredFeature<?, ?>>> get(Identifier id) {
+            return Optional.ofNullable(ensureEntry(id));
+        }
+
+        @Override
+        public Optional<Holder.Reference<ConfiguredFeature<?, ?>>> get(ResourceKey<ConfiguredFeature<?, ?>> key) {
+            return Optional.ofNullable(ensureEntry(key));
+        }
+
+        @Override
+        public ConfiguredFeature<?, ?> getValue(Identifier id) {
+            Holder.Reference<ConfiguredFeature<?, ?>> ref = ensureEntry(id);
+            return ref != null ? ref.value() : NOOP_CONFIGURED_FEATURE;
+        }
+
+        @Override
+        public ConfiguredFeature<?, ?> getValue(ResourceKey<ConfiguredFeature<?, ?>> key) {
+            Holder.Reference<ConfiguredFeature<?, ?>> ref = ensureEntry(key);
+            return ref != null ? ref.value() : NOOP_CONFIGURED_FEATURE;
+        }
+
+        @Override
+        public boolean containsKey(Identifier id) {
+            return id != null;
+        }
+
+        @Override
+        public boolean containsKey(ResourceKey<ConfiguredFeature<?, ?>> key) {
+            return key != null;
+        }
+    }
+
+    @SuppressWarnings({"unchecked", "rawtypes"})
+    private static ConfiguredFeatureCompatRegistry getOrCreateConfiguredFeatureRegistry(
+            net.minecraft.core.HolderGetter.Provider provider
+    ) {
+        net.minecraft.core.HolderLookup.RegistryLookup<Feature> featureLookup = null;
+        if (provider != null) {
+            try {
+                Optional<? extends net.minecraft.core.HolderGetter<Feature>> opt =
+                        provider.lookup((ResourceKey) net.minecraft.core.registries.Registries.FEATURE);
+                if (opt.isPresent() && opt.get() instanceof net.minecraft.core.HolderLookup.RegistryLookup rl) {
+                    featureLookup = rl;
+                }
+            } catch (Throwable ignored) {
+            }
+        }
+        Object cacheKey = featureLookup != null ? featureLookup : NOOP_CONFIGURED_FEATURE;
+        synchronized (COMPAT_CONFIGURED_FEATURE_REGISTRIES) {
+            ConfiguredFeatureCompatRegistry existing = COMPAT_CONFIGURED_FEATURE_REGISTRIES.get(cacheKey);
+            if (existing == null) {
+                existing = new ConfiguredFeatureCompatRegistry(featureLookup);
+                COMPAT_CONFIGURED_FEATURE_REGISTRIES.put(cacheKey, existing);
+            }
+            return existing;
+        }
+    }
+
+    @SuppressWarnings({"unchecked", "rawtypes"})
+    public static <E> Registry<E> lookupRegistryOrThrow(
+            net.minecraft.core.RegistryAccess access,
+            ResourceKey<? extends Registry<? extends E>> key
+    ) {
+        if (access != null) {
+            try {
+                Optional<Registry<E>> found = access.lookup((ResourceKey) key);
+                if (found.isPresent()) {
+                    return found.get();
+                }
+            } catch (Throwable ignored) {
+            }
+        }
+        if (CONFIGURED_FEATURE_REGISTRY.equals(key)) {
+            return (Registry<E>) getOrCreateConfiguredFeatureRegistry(access);
+        }
+        if (access == null) {
+            throw new IllegalStateException("Missing registry: " + key);
+        }
+        return access.lookupOrThrow((ResourceKey) key);
+    }
+
+    @SuppressWarnings({"unchecked", "rawtypes"})
+    public static <E> Optional<Registry<E>> lookupRegistry(
+            net.minecraft.core.RegistryAccess access,
+            ResourceKey<? extends Registry<? extends E>> key
+    ) {
+        if (access != null) {
+            Optional<Registry<E>> found = access.lookup((ResourceKey) key);
+            if (found.isPresent()) {
+                return found;
+            }
+        }
+        if (CONFIGURED_FEATURE_REGISTRY.equals(key)) {
+            return Optional.of((Registry<E>) getOrCreateConfiguredFeatureRegistry(access));
+        }
+        return Optional.empty();
+    }
+
+    @SuppressWarnings({"unchecked", "rawtypes"})
+    public static <T> net.minecraft.core.HolderLookup.RegistryLookup<T> lookupProviderOrThrow(
+            net.minecraft.core.HolderLookup.Provider provider,
+            ResourceKey<? extends Registry<? extends T>> key
+    ) {
+        if (provider != null) {
+            try {
+                Optional<? extends net.minecraft.core.HolderLookup.RegistryLookup<T>> found = provider.lookup((ResourceKey) key);
+                if (found.isPresent()) {
+                    return found.get();
+                }
+            } catch (Throwable ignored) {
+            }
+        }
+        if (CONFIGURED_FEATURE_REGISTRY.equals(key)) {
+            return (net.minecraft.core.HolderLookup.RegistryLookup<T>) getOrCreateConfiguredFeatureRegistry(provider);
+        }
+        if (provider == null) {
+            throw new IllegalStateException("Missing registry: " + key);
+        }
+        return provider.lookupOrThrow((ResourceKey) key);
+    }
+
+    @SuppressWarnings({"unchecked", "rawtypes"})
+    public static <T> Optional<? extends net.minecraft.core.HolderLookup.RegistryLookup<T>> lookupProvider(
+            net.minecraft.core.HolderLookup.Provider provider,
+            ResourceKey<? extends Registry<? extends T>> key
+    ) {
+        if (provider != null) {
+            Optional<? extends net.minecraft.core.HolderLookup.RegistryLookup<T>> found = provider.lookup((ResourceKey) key);
+            if (found.isPresent()) {
+                return found;
+            }
+        }
+        if (CONFIGURED_FEATURE_REGISTRY.equals(key)) {
+            return Optional.of((net.minecraft.core.HolderLookup.RegistryLookup<T>) getOrCreateConfiguredFeatureRegistry(provider));
+        }
+        return Optional.empty();
+    }
+
+    @SuppressWarnings({"unchecked", "rawtypes"})
+    public static <T> net.minecraft.core.HolderGetter<T> lookupGetterOrThrow(
+            net.minecraft.core.HolderGetter.Provider provider,
+            ResourceKey<? extends Registry<? extends T>> key
+    ) {
+        if (provider != null) {
+            try {
+                Optional<? extends net.minecraft.core.HolderGetter<T>> found = provider.lookup((ResourceKey) key);
+                if (found.isPresent()) {
+                    return found.get();
+                }
+            } catch (Throwable ignored) {
+            }
+        }
+        if (CONFIGURED_FEATURE_REGISTRY.equals(key)) {
+            return (net.minecraft.core.HolderGetter<T>) getOrCreateConfiguredFeatureRegistry(provider);
+        }
+        if (provider == null) {
+            throw new IllegalStateException("Missing registry: " + key);
+        }
+        return provider.lookupOrThrow((ResourceKey) key);
+    }
+
+    @SuppressWarnings({"unchecked", "rawtypes"})
+    public static <T> Optional<? extends net.minecraft.core.HolderGetter<T>> lookupGetter(
+            net.minecraft.core.HolderGetter.Provider provider,
+            ResourceKey<? extends Registry<? extends T>> key
+    ) {
+        if (provider != null) {
+            Optional<? extends net.minecraft.core.HolderGetter<T>> found = provider.lookup((ResourceKey) key);
+            if (found.isPresent()) {
+                return found;
+            }
+        }
+        if (CONFIGURED_FEATURE_REGISTRY.equals(key)) {
+            return Optional.of((net.minecraft.core.HolderGetter<T>) getOrCreateConfiguredFeatureRegistry(provider));
+        }
+        return Optional.empty();
+    }
 
     @SuppressWarnings({"unchecked", "rawtypes"})
     public static Holder<?> getProviderHolderOrThrow(
             net.minecraft.core.HolderGetter.Provider provider,
             ResourceKey key
     ) {
+        if (key != null && CONFIGURED_FEATURE_REGISTRY.equals(key.registryKey())) {
+            return getOrCreateConfiguredFeatureRegistry(provider).getOrThrow(key);
+        }
         return provider.getOrThrow(key);
     }
 
