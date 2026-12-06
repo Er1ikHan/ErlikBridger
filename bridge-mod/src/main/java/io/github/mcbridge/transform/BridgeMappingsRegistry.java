@@ -6331,6 +6331,24 @@ public final class BridgeMappingsRegistry {
                 Opcodes.INVOKESTATIC, eb46, "tryAddSoulSpeed", "(Lnet/minecraft/world/entity/LivingEntity;)V", false);
         registerMethod(livCls, "causeExtraKnockback", "(Lnet/minecraft/world/entity/Entity;FLnet/minecraft/world/phys/Vec3;)V",
                 Opcodes.INVOKESTATIC, eb46, "causeExtraKnockback", "(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/entity/Entity;FLnet/minecraft/world/phys/Vec3;)V", false);
+        for (String eatOwner : new String[]{
+                livCls,
+                "net/minecraft/world/entity/player/Player",
+                "net/minecraft/server/level/ServerPlayer",
+                "net/minecraft/client/player/AbstractClientPlayer",
+                "net/minecraft/client/player/LocalPlayer",
+                mobCls,
+                "net/minecraft/world/entity/PathfinderMob"
+        }) {
+            registerMethod(eatOwner, "eat",
+                    "(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/item/ItemStack;)Lnet/minecraft/world/item/ItemStack;",
+                    Opcodes.INVOKESTATIC, eb46, "livingEntityEat",
+                    "(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/level/Level;Lnet/minecraft/world/item/ItemStack;)Lnet/minecraft/world/item/ItemStack;", false);
+            registerMethod(eatOwner, "eat",
+                    "(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/food/FoodProperties;)Lnet/minecraft/world/item/ItemStack;",
+                    Opcodes.INVOKESTATIC, eb46, "livingEntityEat",
+                    "(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/level/Level;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/food/FoodProperties;)Lnet/minecraft/world/item/ItemStack;", false);
+        }
 
         registerMethod(mobCls, "getRestrictCenter", "()Lnet/minecraft/core/BlockPos;",
                 Opcodes.INVOKEVIRTUAL, mobCls, "getHomePosition", "()Lnet/minecraft/core/BlockPos;", false);

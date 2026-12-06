@@ -698,8 +698,29 @@ public final class LegacyGameplayEventsBridge {
     }
 
     public static class OnDatapackSyncEvent extends Event {
-        public ServerPlayer getPlayer() { return null; }
-        public net.minecraft.server.players.PlayerList getPlayerList() { return null; }
+        private final net.minecraft.server.players.PlayerList playerList;
+        private final ServerPlayer player;
+
+        public OnDatapackSyncEvent() {
+            this(null, null);
+        }
+
+        public OnDatapackSyncEvent(net.minecraft.server.players.PlayerList playerList, ServerPlayer player) {
+            this.playerList = playerList;
+            this.player = player;
+        }
+
+        public ServerPlayer getPlayer() { return player; }
+        public net.minecraft.server.players.PlayerList getPlayerList() { return playerList; }
+
+        public java.util.stream.Stream<ServerPlayer> getRelevantPlayers() {
+            if (player != null) {
+                return java.util.stream.Stream.of(player);
+            }
+            return playerList != null
+                    ? playerList.getPlayers().stream()
+                    : java.util.stream.Stream.empty();
+        }
     }
 
     public static class TagsUpdatedEvent extends Event {}

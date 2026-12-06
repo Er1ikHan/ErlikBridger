@@ -285,6 +285,38 @@ public interface LegacyEventBusBridge {
                     GLOBAL_BUS.post(new LegacyGameplayEventsBridge.ServerTickEvent.Post(server)));
             net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents.END_LEVEL_TICK.register(level ->
                     GLOBAL_BUS.post(new LegacyGameplayEventsBridge.LevelTickEvent.Post(level)));
+            net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
+                if (handler != null && handler.player != null) {
+                    GLOBAL_BUS.post(new LegacyGameplayEventsBridge.PlayerEvent.PlayerLoggedInEvent(handler.player));
+                }
+            });
+            net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> {
+                if (handler != null && handler.player != null) {
+                    GLOBAL_BUS.post(new LegacyGameplayEventsBridge.PlayerEvent.PlayerLoggedOutEvent(handler.player));
+                }
+            });
+            net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents.AFTER_RESPAWN.register((oldPlayer, newPlayer, alive) -> {
+                if (newPlayer != null) {
+                    GLOBAL_BUS.post(new LegacyGameplayEventsBridge.PlayerEvent.PlayerRespawnEvent(newPlayer, alive));
+                }
+            });
+            net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents.COPY_FROM.register((oldPlayer, newPlayer, alive) -> {
+                if (oldPlayer != null && newPlayer != null) {
+                    GLOBAL_BUS.post(new LegacyGameplayEventsBridge.PlayerEvent.Clone(newPlayer, oldPlayer, !alive));
+                }
+            });
+            ServerLifecycleEvents.SYNC_DATA_PACK_CONTENTS.register((player, joined) -> {
+                if (joined && player != null && player.level() != null && player.level().getServer() != null) {
+                    GLOBAL_BUS.post(new LegacyGameplayEventsBridge.OnDatapackSyncEvent(
+                            player.level().getServer().getPlayerList(), player));
+                }
+            });
+            ServerLifecycleEvents.END_DATA_PACK_RELOAD.register((server, resourceManager, success) -> {
+                if (success && server != null) {
+                    GLOBAL_BUS.post(new LegacyGameplayEventsBridge.OnDatapackSyncEvent(
+                            server.getPlayerList(), null));
+                }
+            });
         }
 
         @Override

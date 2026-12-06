@@ -2611,4 +2611,44 @@ public final class LegacyEntityBridge {
             mob.setPersistentAngerTarget(null);
         }
     }
+
+    /**
+     * Bridges pre-26.3 {@code LivingEntity.eat(Level, ItemStack)} onto MC 26.3
+     * {@code Consumable.onConsume} / {@code FoodProperties.onConsume} + {@code ItemStack.consume}.
+     */
+    public static ItemStack livingEntityEat(LivingEntity entity, Level level, ItemStack stack) {
+        if (stack == null || stack.isEmpty()) {
+            return stack != null ? stack : ItemStack.EMPTY;
+        }
+        net.minecraft.world.item.component.Consumable consumable =
+                stack.get(net.minecraft.core.component.DataComponents.CONSUMABLE);
+        if (consumable != null && entity != null && level != null) {
+            return consumable.onConsume(level, entity, stack);
+        }
+        net.minecraft.world.food.FoodProperties food =
+                stack.get(net.minecraft.core.component.DataComponents.FOOD);
+        return livingEntityEat(entity, level, stack, food);
+    }
+
+    /**
+     * Bridges pre-26.3 {@code LivingEntity.eat(Level, ItemStack, FoodProperties)} onto MC 26.3
+     * {@code FoodProperties.onConsume} + {@code ItemStack.consume}.
+     */
+    public static ItemStack livingEntityEat(
+            LivingEntity entity,
+            Level level,
+            ItemStack stack,
+            net.minecraft.world.food.FoodProperties food
+    ) {
+        if (stack == null || stack.isEmpty()) {
+            return stack != null ? stack : ItemStack.EMPTY;
+        }
+        if (entity != null && level != null) {
+            if (food != null) {
+                food.onConsume(level, entity, stack, net.minecraft.world.item.component.Consumables.DEFAULT_FOOD);
+            }
+            stack.consume(1, entity);
+        }
+        return stack;
+    }
 }

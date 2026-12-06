@@ -44,7 +44,7 @@ import java.util.zip.ZipEntry;
  */
 public final class ModJarTransformer {
 
-    public static final String BRIDGE_FORMAT_VERSION = "71";
+    public static final String BRIDGE_FORMAT_VERSION = "72";
 
     public record JarTransformReport(
             Path sourceJar,
