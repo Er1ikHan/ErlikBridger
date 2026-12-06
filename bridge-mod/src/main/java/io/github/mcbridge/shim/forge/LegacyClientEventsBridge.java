@@ -161,6 +161,24 @@ public final class LegacyClientEventsBridge {
         public void registerCategory(KeyMapping.Category category) {}
     }
 
+    public static class RegisterDimensionSpecialEffectsEvent extends Event {
+        private static final java.util.Map<net.minecraft.resources.Identifier, LegacyClientShims.DimensionSpecialEffects>
+                REGISTERED = new java.util.concurrent.ConcurrentHashMap<>();
+
+        public void register(
+                net.minecraft.resources.Identifier dimensionEffects,
+                LegacyClientShims.DimensionSpecialEffects effects
+        ) {
+            if (dimensionEffects != null && effects != null) {
+                REGISTERED.put(dimensionEffects, effects);
+            }
+        }
+
+        public static java.util.Map<net.minecraft.resources.Identifier, LegacyClientShims.DimensionSpecialEffects> getRegistered() {
+            return REGISTERED;
+        }
+    }
+
     public static class RegisterParticleProvidersEvent extends Event {
         public void registerSpriteSet(
                 net.minecraft.core.particles.ParticleType<?> type,

@@ -768,6 +768,8 @@ public final class LegacyCapabilitiesAndRegistryBridge {
             public Properties lightLevel(int l) { return this; }
             public Properties pathType(Object pt) { return this; }
             public Properties adjacentPathType(Object pt) { return this; }
+            public Properties pathType(net.minecraft.world.level.pathfinder.PathType pt) { return this; }
+            public Properties adjacentPathType(net.minecraft.world.level.pathfinder.PathType pt) { return this; }
         }
     }
 
@@ -1424,6 +1426,12 @@ public final class LegacyCapabilitiesAndRegistryBridge {
         public static final net.minecraft.core.Holder<FluidType> LAVA_TYPE_HOLDER = LAVA_TYPE;
         public static final net.minecraft.core.Holder<net.minecraft.world.entity.ai.attributes.Attribute> CREATIVE_FLIGHT =
                 net.minecraft.world.entity.ai.attributes.Attributes.FLYING_SPEED;
+        public static final LegacyDeferredRegisterBridge.DeferredHolder<net.minecraft.world.entity.ai.attributes.Attribute, net.minecraft.world.entity.ai.attributes.Attribute> SWIM_SPEED =
+                LegacyDeferredRegisterBridge.DeferredHolder.createBound(
+                        net.minecraft.core.registries.Registries.ATTRIBUTE,
+                        Identifier.withDefaultNamespace("water_movement_efficiency"),
+                        net.minecraft.world.entity.ai.attributes.Attributes.WATER_MOVEMENT_EFFICIENCY.value()
+                );
         public static boolean isInVanillaState() { return false; }
         public static void enableMilkFluid() {}
     }
@@ -2990,6 +2998,8 @@ public final class LegacyCapabilitiesAndRegistryBridge {
         @Override public boolean isItemValid(int slot, ItemStack stack) { return true; }
         @Override public net.minecraft.nbt.CompoundTag serializeNBT(net.minecraft.core.HolderLookup.Provider provider) { return new net.minecraft.nbt.CompoundTag(); }
         @Override public void deserializeNBT(net.minecraft.core.HolderLookup.Provider provider, net.minecraft.nbt.CompoundTag nbt) {}
+        public net.minecraft.nbt.CompoundTag serializeNBT() { return serializeNBT(null); }
+        public void deserializeNBT(net.minecraft.nbt.CompoundTag nbt) { deserializeNBT(null, nbt); }
     }
 
     public static class SlotItemHandler extends net.minecraft.world.inventory.Slot {
@@ -3186,5 +3196,88 @@ public final class LegacyCapabilitiesAndRegistryBridge {
             Block block
     ) {
         return props;
+    }
+
+    /** Backport for Forge 1.19.x {@code net.minecraftforge.common.PlantType}. */
+    public static final class PlantType {
+        private static final java.util.Map<String, PlantType> VALUES = new java.util.concurrent.ConcurrentHashMap<>();
+        public static final PlantType PLAINS = get("plains");
+        public static final PlantType DESERT = get("desert");
+        public static final PlantType BEACH = get("beach");
+        public static final PlantType CAVE = get("cave");
+        public static final PlantType WATER = get("water");
+        public static final PlantType NETHER = get("nether");
+        public static final PlantType CROP = get("crop");
+
+        private final String name;
+
+        private PlantType(String name) {
+            this.name = name;
+        }
+
+        public static PlantType get(String name) {
+            String key = name != null ? name.toLowerCase(java.util.Locale.ROOT) : "plains";
+            return VALUES.computeIfAbsent(key, PlantType::new);
+        }
+
+        public String getName() {
+            return name;
+        }
+    }
+
+    /** Backport for {@code net.minecraftforge.items.wrapper.EntityArmorInvWrapper}. */
+    public static class EntityArmorInvWrapper implements IItemHandlerModifiable {
+        private static final net.minecraft.world.entity.EquipmentSlot[] ARMOR_SLOTS = {
+                net.minecraft.world.entity.EquipmentSlot.FEET,
+                net.minecraft.world.entity.EquipmentSlot.LEGS,
+                net.minecraft.world.entity.EquipmentSlot.CHEST,
+                net.minecraft.world.entity.EquipmentSlot.HEAD
+        };
+        private final net.minecraft.world.entity.LivingEntity entity;
+
+        public EntityArmorInvWrapper(net.minecraft.world.entity.LivingEntity entity) {
+            this.entity = entity;
+        }
+
+        @Override public int getSlots() { return ARMOR_SLOTS.length; }
+        @Override public ItemStack getStackInSlot(int slot) {
+            return entity != null && slot >= 0 && slot < ARMOR_SLOTS.length ? entity.getItemBySlot(ARMOR_SLOTS[slot]) : ItemStack.EMPTY;
+        }
+        @Override public void setStackInSlot(int slot, ItemStack stack) {
+            if (entity != null && slot >= 0 && slot < ARMOR_SLOTS.length) {
+                entity.setItemSlot(ARMOR_SLOTS[slot], stack != null ? stack : ItemStack.EMPTY);
+            }
+        }
+        @Override public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) { return stack; }
+        @Override public ItemStack extractItem(int slot, int amount, boolean simulate) { return ItemStack.EMPTY; }
+        @Override public int getSlotLimit(int slot) { return 1; }
+        @Override public boolean isItemValid(int slot, ItemStack stack) { return true; }
+    }
+
+    /** Backport for {@code net.minecraftforge.items.wrapper.EntityHandsInvWrapper}. */
+    public static class EntityHandsInvWrapper implements IItemHandlerModifiable {
+        private static final net.minecraft.world.entity.EquipmentSlot[] HAND_SLOTS = {
+                net.minecraft.world.entity.EquipmentSlot.MAINHAND,
+                net.minecraft.world.entity.EquipmentSlot.OFFHAND
+        };
+        private final net.minecraft.world.entity.LivingEntity entity;
+
+        public EntityHandsInvWrapper(net.minecraft.world.entity.LivingEntity entity) {
+            this.entity = entity;
+        }
+
+        @Override public int getSlots() { return HAND_SLOTS.length; }
+        @Override public ItemStack getStackInSlot(int slot) {
+            return entity != null && slot >= 0 && slot < HAND_SLOTS.length ? entity.getItemBySlot(HAND_SLOTS[slot]) : ItemStack.EMPTY;
+        }
+        @Override public void setStackInSlot(int slot, ItemStack stack) {
+            if (entity != null && slot >= 0 && slot < HAND_SLOTS.length) {
+                entity.setItemSlot(HAND_SLOTS[slot], stack != null ? stack : ItemStack.EMPTY);
+            }
+        }
+        @Override public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) { return stack; }
+        @Override public ItemStack extractItem(int slot, int amount, boolean simulate) { return ItemStack.EMPTY; }
+        @Override public int getSlotLimit(int slot) { return 64; }
+        @Override public boolean isItemValid(int slot, ItemStack stack) { return true; }
     }
 }

@@ -1121,6 +1121,24 @@ public final class LegacyClientShims {
     public static class ItemModelShaper {}
     public static class DimensionSpecialEffects {
         public enum SkyType { NONE, NORMAL, END }
+
+        public DimensionSpecialEffects() {}
+
+        public DimensionSpecialEffects(
+                float cloudLevel,
+                boolean hasGround,
+                SkyType skyType,
+                boolean forceBrightLightmap,
+                boolean constantAmbientLight
+        ) {}
+
+        public net.minecraft.world.phys.Vec3 getBrightnessDependentFogColor(net.minecraft.world.phys.Vec3 color, float sunHeight) {
+            return color;
+        }
+
+        public boolean isFoggyAt(int x, int z) {
+            return false;
+        }
     }
     public static class TextureAtlasHolder {}
     public enum ClickType { PICKUP, QUICK_MOVE, SWAP, CLONE, THROW, QUICK_CRAFT, PICKUP_ALL }
@@ -5156,5 +5174,76 @@ public final class LegacyClientShims {
                 GUI_HEIGHTS.computeIfAbsent(gui, k -> new int[]{39, 39})[1] = height;
             }
         }
+    }
+
+    // ===================== v73: 1.19.4 GUI / RENDERSYSTEM / MODELPART COMPAT =====================
+
+    public static void renderSystemNoOp() {}
+    public static void renderSystemSetShaderColor(float r, float g, float b, float a) {}
+    public static void renderSystemSetShaderTexture(int unit, Identifier tex) {}
+
+    public static int fontDrawPoseStack(
+            net.minecraft.client.gui.Font font,
+            PoseStack pose,
+            net.minecraft.network.chat.Component text,
+            float x,
+            float y,
+            int color
+    ) {
+        return 0;
+    }
+
+    public static void screenRenderPoseStack(Object screen, PoseStack pose, int mouseX, int mouseY, float partialTick) {}
+    public static void screenRenderBackgroundPoseStack(Object screen, PoseStack pose) {}
+    public static void screenRenderTooltipPoseStack(Object screen, PoseStack pose, int mouseX, int mouseY) {}
+    public static void guiBlitPoseStack(PoseStack pose, int x, int y, float u, float v, int w, int h, int texW, int texH) {}
+
+    public static boolean screenKeyPressed(Object screen, int keyCode, int scanCode, int modifiers) {
+        if (screen instanceof net.minecraft.client.gui.components.events.GuiEventListener listener) {
+            return listener.keyPressed(new net.minecraft.client.input.KeyEvent(keyCode, scanCode, modifiers));
+        }
+        return false;
+    }
+
+    public static boolean editBoxKeyPressed(
+            net.minecraft.client.gui.components.EditBox box,
+            int keyCode,
+            int scanCode,
+            int modifiers
+    ) {
+        if (box != null) {
+            return box.keyPressed(new net.minecraft.client.input.KeyEvent(keyCode, scanCode, modifiers));
+        }
+        return false;
+    }
+
+    public static void editBoxMoveCursorTo(net.minecraft.client.gui.components.EditBox box, int pos) {
+        if (box != null) {
+            box.moveCursorTo(pos, false);
+        }
+    }
+
+    public static void editBoxTick(net.minecraft.client.gui.components.EditBox box) {}
+
+    public static void modelPartRenderRgba(
+            net.minecraft.client.model.geom.ModelPart part,
+            PoseStack pose,
+            VertexConsumer vc,
+            int light,
+            int overlay,
+            float r,
+            float g,
+            float b,
+            float a
+    ) {
+        if (part == null || pose == null || vc == null) {
+            return;
+        }
+        int ai = Math.max(0, Math.min(255, (int) (a * 255.0F)));
+        int ri = Math.max(0, Math.min(255, (int) (r * 255.0F)));
+        int gi = Math.max(0, Math.min(255, (int) (g * 255.0F)));
+        int bi = Math.max(0, Math.min(255, (int) (b * 255.0F)));
+        int argb = (ai << 24) | (ri << 16) | (gi << 8) | bi;
+        part.render(pose, vc, light, overlay, argb);
     }
 }

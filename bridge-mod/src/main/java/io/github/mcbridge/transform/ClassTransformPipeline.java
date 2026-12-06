@@ -581,6 +581,22 @@ public final class ClassTransformPipeline {
                     "io/github/mcbridge/shim/mc/LegacyWorldgenAndDataBridge$LegacyMonsterRoomFeature"
             ),
             java.util.Map.entry(
+                    "net/minecraft/world/level/levelgen/feature/BlockPileFeature",
+                    "io/github/mcbridge/shim/mc/LegacyWorldgenAndDataBridge$LegacyBlockPileFeature"
+            ),
+            java.util.Map.entry(
+                    "net/minecraft/world/level/levelgen/feature/LakeFeature",
+                    "io/github/mcbridge/shim/mc/LegacyWorldgenAndDataBridge$LegacyLakeFeature"
+            ),
+            java.util.Map.entry(
+                    "net/minecraft/world/level/levelgen/feature/OreFeature",
+                    "io/github/mcbridge/shim/mc/LegacyWorldgenAndDataBridge$LegacyOreFeature"
+            ),
+            java.util.Map.entry(
+                    "net/minecraft/world/level/block/LiquidBlock",
+                    "io/github/mcbridge/shim/mc/LegacyWorldgenAndDataBridge$LegacyLiquidBlock"
+            ),
+            java.util.Map.entry(
                     "net/minecraft/world/level/levelgen/carver/WorldCarver",
                     "io/github/mcbridge/shim/mc/LegacyWorldgenAndDataBridge$LegacyAbstractWorldCarver"
             ),
@@ -1471,6 +1487,18 @@ public final class ClassTransformPipeline {
                                 return;
                             }
                         } else {
+                            BridgeMappingsRegistry.MethodRedirect superRedir =
+                                    registry.resolveMethodRedirect(adaptedSuperTarget, mName, mDesc, opcode, hierarchy);
+                            if (superRedir != null && superRedir.opcode() == Opcodes.INVOKESTATIC) {
+                                emitNormalizedMethodInsn(
+                                        superRedir.opcode(),
+                                        superRedir.owner(),
+                                        superRedir.name(),
+                                        superRedir.desc(),
+                                        superRedir.isInterface()
+                                );
+                                return;
+                            }
                             super.visitMethodInsn(opcode, adaptedSuperTarget, mName, mDesc, false);
                             return;
                         }

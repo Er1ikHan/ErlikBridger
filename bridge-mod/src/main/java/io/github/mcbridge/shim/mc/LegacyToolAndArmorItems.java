@@ -338,6 +338,10 @@ public final class LegacyToolAndArmorItems {
 
         int getEnchantmentValue();
 
+        default int getLevel() {
+            return 2;
+        }
+
         default Ingredient getRepairIngredient() {
             return null;
         }

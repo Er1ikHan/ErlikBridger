@@ -774,10 +774,20 @@ public final class LegacyGameplayEventsBridge {
     }
 
     public static class PlayerChangedDimensionEvent extends PlayerEvent {
-        private final Object from, to;
-        public PlayerChangedDimensionEvent(Player player, Object from, Object to) { super(player); this.from = from; this.to = to; }
-        public Object getFrom() { return from; }
-        public Object getTo() { return to; }
+        private final net.minecraft.resources.ResourceKey<Level> from, to;
+        @SuppressWarnings("unchecked")
+        public PlayerChangedDimensionEvent(Player player, Object from, Object to) {
+            super(player);
+            this.from = from instanceof net.minecraft.resources.ResourceKey<?> rk ? (net.minecraft.resources.ResourceKey<Level>) rk : Level.OVERWORLD;
+            this.to = to instanceof net.minecraft.resources.ResourceKey<?> rk ? (net.minecraft.resources.ResourceKey<Level>) rk : Level.OVERWORLD;
+        }
+        public PlayerChangedDimensionEvent(Player player, net.minecraft.resources.ResourceKey<Level> from, net.minecraft.resources.ResourceKey<Level> to) {
+            super(player);
+            this.from = from != null ? from : Level.OVERWORLD;
+            this.to = to != null ? to : Level.OVERWORLD;
+        }
+        public net.minecraft.resources.ResourceKey<Level> getFrom() { return from; }
+        public net.minecraft.resources.ResourceKey<Level> getTo() { return to; }
     }
 
     public static class AnimalTameEvent extends LivingEvent implements ICancellableEvent {
@@ -909,6 +919,26 @@ public final class LegacyGameplayEventsBridge {
         public static class PlayerTickEvent extends TickEvent {
             public Player player;
             public Player getPlayer() { return player; }
+        }
+    }
+
+    public static class ItemTossEvent extends EntityEvent implements ICancellableEvent {
+        private final net.minecraft.world.entity.item.ItemEntity entity;
+        private final Player player;
+
+        public ItemTossEvent(net.minecraft.world.entity.item.ItemEntity entity, Player player) {
+            super(entity);
+            this.entity = entity;
+            this.player = player;
+        }
+
+        @Override
+        public net.minecraft.world.entity.item.ItemEntity getEntity() {
+            return entity;
+        }
+
+        public Player getPlayer() {
+            return player;
         }
     }
 }

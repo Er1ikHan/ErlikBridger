@@ -988,4 +988,72 @@ public final class LegacyModBusEventsBridge {
     public static <T> Function<RegistryFriendlyByteBuf, T> noopCodec(Function<RegistryFriendlyByteBuf, T> fn) {
         return fn;
     }
+
+    /** Backport for Forge 1.19.3/1.19.4 {@code net.minecraftforge.event.CreativeModeTabEvent}. */
+    public static abstract class CreativeModeTabEvent extends Event {
+        public static class Register extends CreativeModeTabEvent {
+            public CreativeModeTab registerCreativeModeTab(
+                    Identifier name,
+                    Consumer<CreativeModeTab.Builder> configurator
+            ) {
+                CreativeModeTab.Builder builder =
+                        io.github.mcbridge.shim.mc.LegacyWorldgenAndDataBridge.createCreativeModeTabBuilder();
+                if (configurator != null) {
+                    configurator.accept(builder);
+                }
+                CreativeModeTab tab = builder.build();
+                if (name != null) {
+                    try {
+                        if (!BuiltInRegistries.CREATIVE_MODE_TAB.containsKey(name)) {
+                            Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, name, tab);
+                        }
+                    } catch (Throwable ignored) {
+                    }
+                }
+                return tab;
+            }
+
+            public CreativeModeTab registerCreativeModeTab(
+                    Consumer<CreativeModeTab.Builder> configurator,
+                    Identifier name,
+                    java.util.List<Object> before,
+                    java.util.List<Object> after
+            ) {
+                return registerCreativeModeTab(name, configurator);
+            }
+        }
+
+        public static class BuildContents extends CreativeModeTabEvent {
+            private final CreativeModeTab tab;
+            private final ResourceKey<CreativeModeTab> tabKey;
+            private final CreativeModeTab.ItemDisplayParameters parameters;
+            private final CreativeModeTab.Output output;
+
+            public BuildContents(
+                    CreativeModeTab tab,
+                    ResourceKey<CreativeModeTab> tabKey,
+                    CreativeModeTab.ItemDisplayParameters parameters,
+                    CreativeModeTab.Output output
+            ) {
+                this.tab = tab;
+                this.tabKey = tabKey;
+                this.parameters = parameters;
+                this.output = output;
+            }
+
+            public CreativeModeTab getTab() { return tab; }
+            public ResourceKey<CreativeModeTab> getTabKey() { return tabKey; }
+            public CreativeModeTab.ItemDisplayParameters getParameters() { return parameters; }
+            public net.minecraft.world.flag.FeatureFlagSet getFlags() {
+                return parameters != null ? parameters.enabledFeatures() : net.minecraft.world.flag.FeatureFlags.VANILLA_SET;
+            }
+            public boolean hasPermissions() { return parameters != null && parameters.hasPermissions(); }
+            public void accept(ItemLike item) { if (output != null && item != null) output.accept(item); }
+            public void accept(ItemStack stack) { if (output != null && stack != null) output.accept(stack); }
+            public void accept(Supplier<? extends ItemLike> item) { if (output != null && item != null && item.get() != null) output.accept(item.get()); }
+            public void acceptAll(java.util.Collection<ItemStack> stacks) {
+                if (output != null && stacks != null) output.acceptAll(stacks);
+            }
+        }
+    }
 }

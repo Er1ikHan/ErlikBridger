@@ -3204,6 +3204,7 @@ public final class BridgeMappingsRegistry {
         registerClass("net/minecraftforge/network/NetworkRegistry", netHook + "$NetworkRegistry");
         registerClass("net/minecraftforge/network/NetworkRegistry$ChannelBuilder", netHook + "$NetworkRegistry$ChannelBuilder");
         registerClass("net/minecraftforge/network/simple/SimpleChannel", netHook + "$SimpleChannel");
+        registerClass("net/minecraftforge/network/simple/IndexedMessageCodec", netHook + "$IndexedMessageCodec");
         registerClass("net/minecraftforge/network/simple/IndexedMessageCodec$MessageHandler", netHook + "$IndexedMessageCodecMessageHandler");
         registerClass("net/minecraftforge/network/NetworkEvent", netHook + "$NetworkEvent");
         registerClass("net/minecraftforge/network/NetworkEvent$Context", netHook + "$NetworkEvent$Context");
@@ -7763,5 +7764,211 @@ public final class BridgeMappingsRegistry {
                 Opcodes.INVOKEVIRTUAL, disp67, "title", "()Lnet/minecraft/network/chat/Component;", false);
         registerMethod(disp67, "getDescription", "()Lnet/minecraft/network/chat/Component;",
                 Opcodes.INVOKEVIRTUAL, disp67, "description", "()Lnet/minecraft/network/chat/Component;", false);
+
+        // ===================== v73: FORGE 1.19.4 / CANDYLANDS COMPAT =====================
+        String mcPkg = "io/github/mcbridge/shim/mc/";
+        String forgePkg = "io/github/mcbridge/shim/forge/";
+        String wg73 = mcPkg + "LegacyWorldgenAndDataBridge";
+        String ent73 = mcPkg + "LegacyEntityBridge";
+        String cli73 = mcPkg + "LegacyClientShims";
+        String modBus73 = forgePkg + "LegacyModBusEventsBridge";
+        String cliEv73 = forgePkg + "LegacyClientEventsBridge";
+        String gpEv73 = forgePkg + "LegacyGameplayEventsBridge";
+        String cap73 = forgePkg + "LegacyCapabilitiesAndRegistryBridge";
+
+        // Pre-1.20 Materials, Feature classes & Moved 1.19.4 Entity Models
+        registerClass("net/minecraft/world/level/material/Material", wg73 + "$LegacyMaterial");
+        registerClass("net/minecraft/world/level/material/MaterialColor", wg73 + "$LegacyMaterialColor");
+        registerClass("net/minecraft/world/level/levelgen/feature/RandomPatchFeature", wg73 + "$LegacyRandomPatchFeature");
+        registerClass("net/minecraft/world/level/levelgen/feature/configurations/BlockPileConfiguration", wg73 + "$BlockPileConfiguration");
+        registerClass("net/minecraft/client/model/CodModel", "net/minecraft/client/model/animal/fish/CodModel");
+        registerClass("net/minecraft/client/model/CowModel", "net/minecraft/client/model/animal/cow/CowModel");
+        registerClass("net/minecraft/client/model/CreeperModel", "net/minecraft/client/model/monster/creeper/CreeperModel");
+        registerClass("net/minecraft/client/model/OcelotModel", "net/minecraft/client/model/animal/feline/AdultOcelotModel");
+        registerClass("net/minecraft/client/model/WitchModel", "net/minecraft/client/model/monster/witch/WitchModel");
+
+        // Forge 1.19.x Events, Fluids, SoundTypes, PlantType & Inventory Wrappers
+        registerClass("net/minecraftforge/event/CreativeModeTabEvent", modBus73 + "$CreativeModeTabEvent");
+        registerClass("net/minecraftforge/event/CreativeModeTabEvent$Register", modBus73 + "$CreativeModeTabEvent$Register");
+        registerClass("net/minecraftforge/event/CreativeModeTabEvent$BuildContents", modBus73 + "$CreativeModeTabEvent$BuildContents");
+        registerClass("net/minecraftforge/client/event/RegisterDimensionSpecialEffectsEvent", cliEv73 + "$RegisterDimensionSpecialEffectsEvent");
+        registerClass("net/minecraftforge/client/event/EntityRenderersEvent", cliEv73 + "$EntityRenderersEvent");
+        registerClass("net/minecraftforge/fluids/ForgeFlowingFluid", cap73 + "$BaseFlowingFluid");
+        registerClass("net/minecraftforge/fluids/ForgeFlowingFluid$Source", cap73 + "$BaseFlowingFluid$Source");
+        registerClass("net/minecraftforge/fluids/ForgeFlowingFluid$Flowing", cap73 + "$BaseFlowingFluid$Flowing");
+        registerClass("net/minecraftforge/fluids/ForgeFlowingFluid$Properties", cap73 + "$BaseFlowingFluid$Properties");
+        registerClass("net/minecraftforge/common/util/ForgeSoundType", cap73 + "$DeferredSoundType");
+        registerClass("net/minecraftforge/common/PlantType", cap73 + "$PlantType");
+        registerClass("net/minecraftforge/event/entity/item/ItemTossEvent", gpEv73 + "$ItemTossEvent");
+        registerClass("net/minecraftforge/items/wrapper/EntityArmorInvWrapper", cap73 + "$EntityArmorInvWrapper");
+        registerClass("net/minecraftforge/items/wrapper/EntityHandsInvWrapper", cap73 + "$EntityHandsInvWrapper");
+
+        // Legacy 1.19.4 CreativeModeTabs fields typed as CreativeModeTab instead of ResourceKey
+        registerField("net/minecraft/world/item/CreativeModeTabs", "SPAWN_EGGS",
+                "Lnet/minecraft/world/item/CreativeModeTab;",
+                wg73, "CREATIVE_MODE_TAB_SPAWN_EGGS", "Lnet/minecraft/world/item/CreativeModeTab;");
+        registerField("net/minecraft/world/item/CreativeModeTabs", "TOOLS_AND_UTILITIES",
+                "Lnet/minecraft/world/item/CreativeModeTab;",
+                wg73, "CREATIVE_MODE_TAB_TOOLS_AND_UTILITIES", "Lnet/minecraft/world/item/CreativeModeTab;");
+
+        // BlockBehaviour$Properties.of(Material [, MaterialColor | DyeColor])
+        String propsCls73 = "net/minecraft/world/level/block/state/BlockBehaviour$Properties";
+        String propsDesc73 = "L" + propsCls73 + ";";
+        String matDesc73 = "L" + wg73 + "$LegacyMaterial;";
+        String matColorDesc73 = "L" + wg73 + "$LegacyMaterialColor;";
+        for (String ofName : new String[]{"of", "m_60939_"}) {
+            registerMethod(propsCls73, ofName, "(" + matDesc73 + ")" + propsDesc73,
+                    Opcodes.INVOKESTATIC, wg73, "blockPropertiesOf", "(" + matDesc73 + ")" + propsDesc73, false);
+        }
+        for (String ofName : new String[]{"of", "m_60944_"}) {
+            registerMethod(propsCls73, ofName, "(" + matDesc73 + matColorDesc73 + ")" + propsDesc73,
+                    Opcodes.INVOKESTATIC, wg73, "blockPropertiesOf", "(" + matDesc73 + matColorDesc73 + ")" + propsDesc73, false);
+        }
+        registerMethod(propsCls73, "of", "(" + matDesc73 + "Lnet/minecraft/world/item/DyeColor;)" + propsDesc73,
+                Opcodes.INVOKESTATIC, wg73, "blockPropertiesOf", "(" + matDesc73 + "Lnet/minecraft/world/item/DyeColor;)" + propsDesc73, false);
+
+        // BlockState.getMaterial() / m_60767_()
+        for (String stateOwner73 : new String[]{
+                "net/minecraft/world/level/block/state/BlockState",
+                "net/minecraft/world/level/block/state/BlockBehaviour$BlockStateBase"
+        }) {
+            for (String mName : new String[]{"getMaterial", "m_60767_"}) {
+                registerMethod(stateOwner73, mName, "()" + matDesc73,
+                        Opcodes.INVOKESTATIC, wg73, "blockStateGetMaterial",
+                        "(Lnet/minecraft/world/level/block/state/BlockBehaviour$BlockStateBase;)" + matDesc73, false);
+            }
+        }
+
+        // Legacy Block.m_7381_(BlockState, LootContext$Builder)List (1.19.4 getDrops)
+        String legacyDropsDesc73 = "(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/storage/loot/LootContext$Builder;)Ljava/util/List;";
+        for (String blockOwner73 : new String[]{
+                "net/minecraft/world/level/block/Block",
+                "net/minecraft/world/level/block/state/BlockBehaviour",
+                "net/minecraft/world/level/block/SlabBlock",
+                "net/minecraft/world/level/block/WallBlock",
+                "net/minecraft/world/level/block/FenceBlock",
+                "net/minecraft/world/level/block/FallingBlock",
+                "net/minecraft/world/level/block/IronBarsBlock",
+                "net/minecraft/world/level/block/DoublePlantBlock",
+                wg73 + "$LegacyButtonBlock",
+                wg73 + "$LegacyDoorBlock",
+                wg73 + "$LegacyFenceGateBlock",
+                wg73 + "$LegacyFlowerBlock",
+                wg73 + "$LegacyPressurePlateBlock",
+                wg73 + "$LegacyStairBlock",
+                wg73 + "$LegacyTrapDoorBlock"
+        }) {
+            registerMethod(blockOwner73, "m_7381_", legacyDropsDesc73,
+                    Opcodes.INVOKESTATIC, wg73, "legacyBlockGetDrops",
+                    "(Ljava/lang/Object;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/storage/loot/LootContext$Builder;)Ljava/util/List;", false);
+        }
+
+        // LiquidBlock(Supplier<FlowingFluid>, Properties) constructor factory (for direct NEW instantiations)
+        registerConstructorFactory(
+                "net/minecraft/world/level/block/LiquidBlock",
+                "(Ljava/util/function/Supplier;" + propsDesc73 + ")V",
+                wg73, "createLiquidBlock",
+                "(Ljava/util/function/Supplier;" + propsDesc73 + ")Lnet/minecraft/world/level/block/LiquidBlock;"
+        );
+
+        // CommandSourceStack 9-arg ctor, Commands.performPrefixedCommand(...)I, ClientboundUpdateMobEffectPacket 2-arg ctor, EnchantmentHelper.hasVanishingCurse
+        registerConstructorFactory(
+                "net/minecraft/commands/CommandSourceStack",
+                "(Lnet/minecraft/commands/CommandSource;Lnet/minecraft/world/phys/Vec3;Lnet/minecraft/world/phys/Vec2;Lnet/minecraft/server/level/ServerLevel;ILjava/lang/String;Lnet/minecraft/network/chat/Component;Lnet/minecraft/server/MinecraftServer;Lnet/minecraft/world/entity/Entity;)V",
+                ent73, "createCommandSourceStack",
+                "(Lnet/minecraft/commands/CommandSource;Lnet/minecraft/world/phys/Vec3;Lnet/minecraft/world/phys/Vec2;Lnet/minecraft/server/level/ServerLevel;ILjava/lang/String;Lnet/minecraft/network/chat/Component;Lnet/minecraft/server/MinecraftServer;Lnet/minecraft/world/entity/Entity;)Lnet/minecraft/commands/CommandSourceStack;"
+        );
+        registerMethod("net/minecraft/commands/Commands", "performPrefixedCommand",
+                "(Lnet/minecraft/commands/CommandSourceStack;Ljava/lang/String;)I",
+                Opcodes.INVOKESTATIC, ent73, "performPrefixedCommand",
+                "(Lnet/minecraft/commands/Commands;Lnet/minecraft/commands/CommandSourceStack;Ljava/lang/String;)I", false);
+        registerConstructorFactory(
+                "net/minecraft/network/protocol/game/ClientboundUpdateMobEffectPacket",
+                "(ILnet/minecraft/world/effect/MobEffectInstance;)V",
+                ent73, "createUpdateMobEffectPacket",
+                "(ILnet/minecraft/world/effect/MobEffectInstance;)Lnet/minecraft/network/protocol/game/ClientboundUpdateMobEffectPacket;"
+        );
+        registerMethod("net/minecraft/world/item/enchantment/EnchantmentHelper", "hasVanishingCurse",
+                "(Lnet/minecraft/world/item/ItemStack;)Z",
+                Opcodes.INVOKESTATIC, ent73, "hasVanishingCurse",
+                "(Lnet/minecraft/world/item/ItemStack;)Z", false);
+
+        // ServerAdvancementManager / PlayerAdvancements 1.19.x -> 26.3 AdvancementHolder
+        registerMethod("net/minecraft/server/ServerAdvancementManager", "getAdvancement",
+                "(Lnet/minecraft/resources/Identifier;)Lnet/minecraft/advancements/Advancement;",
+                Opcodes.INVOKESTATIC, wg73, "serverGetAdvancement",
+                "(Lnet/minecraft/server/ServerAdvancementManager;Lnet/minecraft/resources/Identifier;)Lnet/minecraft/advancements/Advancement;", false);
+        registerMethod("net/minecraft/server/PlayerAdvancements", "getOrStartProgress",
+                "(Lnet/minecraft/advancements/Advancement;)Lnet/minecraft/advancements/AdvancementProgress;",
+                Opcodes.INVOKESTATIC, wg73, "playerAdvancementsGetOrStartProgress",
+                "(Lnet/minecraft/server/PlayerAdvancements;Lnet/minecraft/advancements/Advancement;)Lnet/minecraft/advancements/AdvancementProgress;", false);
+        registerMethod("net/minecraft/server/PlayerAdvancements", "award",
+                "(Lnet/minecraft/advancements/Advancement;Ljava/lang/String;)Z",
+                Opcodes.INVOKESTATIC, wg73, "playerAdvancementsAward",
+                "(Lnet/minecraft/server/PlayerAdvancements;Lnet/minecraft/advancements/Advancement;Ljava/lang/String;)Z", false);
+
+        // EnumProperty.getPossibleValues()Collection & LevelData.getGameRules()
+        registerMethod("net/minecraft/world/level/block/state/properties/EnumProperty", "getPossibleValues",
+                "()Ljava/util/Collection;",
+                Opcodes.INVOKESTATIC, wg73, "enumPropertyPossibleValues",
+                "(Lnet/minecraft/world/level/block/state/properties/EnumProperty;)Ljava/util/Collection;", false);
+        for (String ldOwner73 : new String[]{
+                "net/minecraft/world/level/storage/LevelData",
+                "net/minecraft/world/level/storage/WritableLevelData",
+                "net/minecraft/world/level/storage/ServerLevelData"
+        }) {
+            registerMethod(ldOwner73, "getGameRules", "()Lnet/minecraft/world/level/gamerules/GameRules;",
+                    Opcodes.INVOKESTATIC, wg73, "levelDataGetGameRules",
+                    "(Lnet/minecraft/world/level/storage/LevelData;)Lnet/minecraft/world/level/gamerules/GameRules;", false);
+        }
+
+        // 1.19.4 Legacy GUI / RenderSystem / Screen / EditBox / ModelPart SRG & signature compat
+        String rs73 = "com/mojang/blaze3d/systems/RenderSystem";
+        registerMethod(rs73, "m_157429_", "(FFFF)V", Opcodes.INVOKESTATIC, cli73, "renderSystemSetShaderColor", "(FFFF)V", false);
+        registerMethod(rs73, "m_157456_", "(ILnet/minecraft/resources/Identifier;)V", Opcodes.INVOKESTATIC, cli73, "renderSystemSetShaderTexture", "(ILnet/minecraft/resources/Identifier;)V", false);
+        for (String rsVoid : new String[]{"m_69453_", "m_69461_", "m_69478_"}) {
+            registerMethod(rs73, rsVoid, "()V", Opcodes.INVOKESTATIC, cli73, "renderSystemNoOp", "()V", false);
+        }
+        registerMethod("net/minecraft/client/gui/Font", "m_92889_",
+                "(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/network/chat/Component;FFI)I",
+                Opcodes.INVOKESTATIC, cli73, "fontDrawPoseStack",
+                "(Lnet/minecraft/client/gui/Font;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/network/chat/Component;FFI)I", false);
+        for (String scrOwner73 : new String[]{
+                "net/minecraft/client/gui/screens/inventory/AbstractContainerScreen",
+                "net/minecraft/client/gui/screens/Screen"
+        }) {
+            registerMethod(scrOwner73, "m_86412_", "(Lcom/mojang/blaze3d/vertex/PoseStack;IIF)V",
+                    Opcodes.INVOKESTATIC, cli73, "screenRenderPoseStack",
+                    "(Ljava/lang/Object;Lcom/mojang/blaze3d/vertex/PoseStack;IIF)V", false);
+            registerMethod(scrOwner73, "m_7333_", "(Lcom/mojang/blaze3d/vertex/PoseStack;)V",
+                    Opcodes.INVOKESTATIC, cli73, "screenRenderBackgroundPoseStack",
+                    "(Ljava/lang/Object;Lcom/mojang/blaze3d/vertex/PoseStack;)V", false);
+            registerMethod(scrOwner73, "m_7025_", "(Lcom/mojang/blaze3d/vertex/PoseStack;II)V",
+                    Opcodes.INVOKESTATIC, cli73, "screenRenderTooltipPoseStack",
+                    "(Ljava/lang/Object;Lcom/mojang/blaze3d/vertex/PoseStack;II)V", false);
+            registerMethod(scrOwner73, "m_93133_", "(Lcom/mojang/blaze3d/vertex/PoseStack;IIFFIIII)V",
+                    Opcodes.INVOKESTATIC, cli73, "guiBlitPoseStack",
+                    "(Lcom/mojang/blaze3d/vertex/PoseStack;IIFFIIII)V", false);
+            registerMethod(scrOwner73, "keyPressed", "(III)Z",
+                    Opcodes.INVOKESTATIC, cli73, "screenKeyPressed",
+                    "(Ljava/lang/Object;III)Z", false);
+        }
+        registerMethod("net/minecraft/client/gui/components/EditBox", "m_86412_",
+                "(Lcom/mojang/blaze3d/vertex/PoseStack;IIF)V",
+                Opcodes.INVOKESTATIC, cli73, "screenRenderPoseStack",
+                "(Ljava/lang/Object;Lcom/mojang/blaze3d/vertex/PoseStack;IIF)V", false);
+        registerMethod("net/minecraft/client/gui/components/EditBox", "keyPressed", "(III)Z",
+                Opcodes.INVOKESTATIC, cli73, "editBoxKeyPressed",
+                "(Lnet/minecraft/client/gui/components/EditBox;III)Z", false);
+        registerMethod("net/minecraft/client/gui/components/EditBox", "moveCursorTo", "(I)V",
+                Opcodes.INVOKESTATIC, cli73, "editBoxMoveCursorTo",
+                "(Lnet/minecraft/client/gui/components/EditBox;I)V", false);
+        registerMethod("net/minecraft/client/gui/components/EditBox", "tick", "()V",
+                Opcodes.INVOKESTATIC, cli73, "editBoxTick",
+                "(Lnet/minecraft/client/gui/components/EditBox;)V", false);
+        registerMethod("net/minecraft/client/model/geom/ModelPart", "render",
+                "(Lcom/mojang/blaze3d/vertex/PoseStack;Lcom/mojang/blaze3d/vertex/VertexConsumer;IIFFFF)V",
+                Opcodes.INVOKESTATIC, cli73, "modelPartRenderRgba",
+                "(Lnet/minecraft/client/model/geom/ModelPart;Lcom/mojang/blaze3d/vertex/PoseStack;Lcom/mojang/blaze3d/vertex/VertexConsumer;IIFFFF)V", false);
     }
 }

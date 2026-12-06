@@ -456,6 +456,7 @@ public final class LegacyNetworkAndHooksBridge {
         public static final PacketTarget ALL = new PacketTarget();
     }
 
+    public static final class IndexedMessageCodec {}
     public static final class IndexedMessageCodecMessageHandler<M> {}
 
     public static class SimpleChannel {

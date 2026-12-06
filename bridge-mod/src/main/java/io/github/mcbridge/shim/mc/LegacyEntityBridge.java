@@ -2651,4 +2651,51 @@ public final class LegacyEntityBridge {
         }
         return stack;
     }
+
+    // ===================== v73: 1.19.4 COMMANDS, MOB EFFECT PACKET & ENCHANTMENTS =====================
+
+    public static net.minecraft.commands.CommandSourceStack createCommandSourceStack(
+            net.minecraft.commands.CommandSource source,
+            net.minecraft.world.phys.Vec3 pos,
+            net.minecraft.world.phys.Vec2 rot,
+            net.minecraft.server.level.ServerLevel level,
+            int permLevel,
+            String name,
+            net.minecraft.network.chat.Component displayName,
+            net.minecraft.server.MinecraftServer server,
+            Entity entity
+    ) {
+        net.minecraft.server.permissions.PermissionSet perms = permLevel > 0
+                ? net.minecraft.server.permissions.PermissionSet.ALL_PERMISSIONS
+                : net.minecraft.server.permissions.PermissionSet.NO_PERMISSIONS;
+        return new net.minecraft.commands.CommandSourceStack(source, pos, rot, level, perms, server, entity);
+    }
+
+    public static int performPrefixedCommand(
+            net.minecraft.commands.Commands commands,
+            net.minecraft.commands.CommandSourceStack source,
+            String command
+    ) {
+        if (commands != null && source != null && command != null) {
+            commands.performPrefixedCommand(source, command);
+            return 1;
+        }
+        return 0;
+    }
+
+    public static net.minecraft.network.protocol.game.ClientboundUpdateMobEffectPacket createUpdateMobEffectPacket(
+            int entityId,
+            net.minecraft.world.effect.MobEffectInstance effect
+    ) {
+        return new net.minecraft.network.protocol.game.ClientboundUpdateMobEffectPacket(entityId, effect, false);
+    }
+
+    public static boolean hasVanishingCurse(ItemStack stack) {
+        return stack != null
+                && !stack.isEmpty()
+                && net.minecraft.world.item.enchantment.EnchantmentHelper.has(
+                        stack,
+                        net.minecraft.world.item.enchantment.EnchantmentEffectComponents.PREVENT_EQUIPMENT_DROP
+                );
+    }
 }

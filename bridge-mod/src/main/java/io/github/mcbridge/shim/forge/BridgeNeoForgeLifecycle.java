@@ -343,6 +343,7 @@ public final class BridgeNeoForgeLifecycle {
             for (String modId : toDispatch) {
                 LegacyDeferredRegisterBridge.DeferredRegister.flushPending(LegacyEventBusBridge.getOrCreateModBus(modId));
             }
+            postCommonToAll(toDispatch, LegacyModBusEventsBridge.CreativeModeTabEvent.Register::new);
             LegacyDeferredRegisterBridge.DeferredRegister.ensureBuiltinDataComponentsBound();
             postCommonToAll(toDispatch, LegacyModBusEventsBridge.EntityAttributeCreationEvent::new);
             postCommonToAll(toDispatch, LegacyModBusEventsBridge.EntityAttributeModificationEvent::new);
@@ -419,6 +420,7 @@ public final class BridgeNeoForgeLifecycle {
         postClientToAll(toDispatch, LegacyClientEventsBridge.ModelEvent.RegisterStandalone::new);
         postClientToAll(toDispatch, LegacyClientEventsBridge.RegisterMenuScreensEvent::new);
         postClientToAll(toDispatch, LegacyClientEventsBridge.RegisterParticleProvidersEvent::new);
+        postClientToAll(toDispatch, LegacyClientEventsBridge.RegisterDimensionSpecialEffectsEvent::new);
         postClientToAll(toDispatch, LegacyClientEventsBridge.RegisterClientTooltipComponentFactoriesEvent::new);
         postClientToAll(toDispatch, LegacyClientEventsBridge.RegisterGuiLayersEvent::new);
         postClientToAll(toDispatch, LegacyClientEventsBridge.RegisterItemDecorationsEvent::new);

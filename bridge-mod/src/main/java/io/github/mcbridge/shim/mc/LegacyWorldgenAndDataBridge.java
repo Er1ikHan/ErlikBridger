@@ -7552,4 +7552,483 @@ public final class LegacyWorldgenAndDataBridge {
                     new net.minecraft.world.level.levelgen.LegacyRandomSource(1234L)),
             List.of(0)
     );
+
+    // ===================== v73: PRE-1.20 MATERIAL, FEATURES, LIQUIDBLOCK, ADVANCEMENTS =====================
+
+    /** Backport for pre-1.20 {@code net.minecraft.world.level.material.MaterialColor}. */
+    public static final class LegacyMaterialColor {
+        public static final LegacyMaterialColor NONE = new LegacyMaterialColor(net.minecraft.world.level.material.MapColor.NONE);
+        public static final LegacyMaterialColor GRASS = new LegacyMaterialColor(net.minecraft.world.level.material.MapColor.GRASS);
+        public static final LegacyMaterialColor SAND = new LegacyMaterialColor(net.minecraft.world.level.material.MapColor.SAND);
+        public static final LegacyMaterialColor WOOL = new LegacyMaterialColor(net.minecraft.world.level.material.MapColor.WOOL);
+        public static final LegacyMaterialColor FIRE = new LegacyMaterialColor(net.minecraft.world.level.material.MapColor.FIRE);
+        public static final LegacyMaterialColor ICE = new LegacyMaterialColor(net.minecraft.world.level.material.MapColor.ICE);
+        public static final LegacyMaterialColor METAL = new LegacyMaterialColor(net.minecraft.world.level.material.MapColor.METAL);
+        public static final LegacyMaterialColor PLANT = new LegacyMaterialColor(net.minecraft.world.level.material.MapColor.PLANT);
+        public static final LegacyMaterialColor SNOW = new LegacyMaterialColor(net.minecraft.world.level.material.MapColor.SNOW);
+        public static final LegacyMaterialColor CLAY = new LegacyMaterialColor(net.minecraft.world.level.material.MapColor.CLAY);
+        public static final LegacyMaterialColor DIRT = new LegacyMaterialColor(net.minecraft.world.level.material.MapColor.DIRT);
+        public static final LegacyMaterialColor STONE = new LegacyMaterialColor(net.minecraft.world.level.material.MapColor.STONE);
+        public static final LegacyMaterialColor WATER = new LegacyMaterialColor(net.minecraft.world.level.material.MapColor.WATER);
+        public static final LegacyMaterialColor WOOD = new LegacyMaterialColor(net.minecraft.world.level.material.MapColor.WOOD);
+        public static final LegacyMaterialColor QUARTZ = new LegacyMaterialColor(net.minecraft.world.level.material.MapColor.QUARTZ);
+        public static final LegacyMaterialColor COLOR_ORANGE = new LegacyMaterialColor(net.minecraft.world.level.material.MapColor.COLOR_ORANGE);
+        public static final LegacyMaterialColor COLOR_MAGENTA = new LegacyMaterialColor(net.minecraft.world.level.material.MapColor.COLOR_MAGENTA);
+        public static final LegacyMaterialColor COLOR_LIGHT_BLUE = new LegacyMaterialColor(net.minecraft.world.level.material.MapColor.COLOR_LIGHT_BLUE);
+        public static final LegacyMaterialColor COLOR_YELLOW = new LegacyMaterialColor(net.minecraft.world.level.material.MapColor.COLOR_YELLOW);
+        public static final LegacyMaterialColor COLOR_LIGHT_GREEN = new LegacyMaterialColor(net.minecraft.world.level.material.MapColor.COLOR_LIGHT_GREEN);
+        public static final LegacyMaterialColor COLOR_PINK = new LegacyMaterialColor(net.minecraft.world.level.material.MapColor.COLOR_PINK);
+        public static final LegacyMaterialColor COLOR_GRAY = new LegacyMaterialColor(net.minecraft.world.level.material.MapColor.COLOR_GRAY);
+        public static final LegacyMaterialColor COLOR_LIGHT_GRAY = new LegacyMaterialColor(net.minecraft.world.level.material.MapColor.COLOR_LIGHT_GRAY);
+        public static final LegacyMaterialColor COLOR_CYAN = new LegacyMaterialColor(net.minecraft.world.level.material.MapColor.COLOR_CYAN);
+        public static final LegacyMaterialColor COLOR_PURPLE = new LegacyMaterialColor(net.minecraft.world.level.material.MapColor.COLOR_PURPLE);
+        public static final LegacyMaterialColor COLOR_BLUE = new LegacyMaterialColor(net.minecraft.world.level.material.MapColor.COLOR_BLUE);
+        public static final LegacyMaterialColor COLOR_BROWN = new LegacyMaterialColor(net.minecraft.world.level.material.MapColor.COLOR_BROWN);
+        public static final LegacyMaterialColor COLOR_GREEN = new LegacyMaterialColor(net.minecraft.world.level.material.MapColor.COLOR_GREEN);
+        public static final LegacyMaterialColor COLOR_RED = new LegacyMaterialColor(net.minecraft.world.level.material.MapColor.COLOR_RED);
+        public static final LegacyMaterialColor COLOR_BLACK = new LegacyMaterialColor(net.minecraft.world.level.material.MapColor.COLOR_BLACK);
+        public static final LegacyMaterialColor GOLD = new LegacyMaterialColor(net.minecraft.world.level.material.MapColor.GOLD);
+        public static final LegacyMaterialColor DIAMOND = new LegacyMaterialColor(net.minecraft.world.level.material.MapColor.DIAMOND);
+        public static final LegacyMaterialColor LAPIS = new LegacyMaterialColor(net.minecraft.world.level.material.MapColor.LAPIS);
+        public static final LegacyMaterialColor EMERALD = new LegacyMaterialColor(net.minecraft.world.level.material.MapColor.EMERALD);
+        public static final LegacyMaterialColor PODZOL = new LegacyMaterialColor(net.minecraft.world.level.material.MapColor.PODZOL);
+        public static final LegacyMaterialColor NETHER = new LegacyMaterialColor(net.minecraft.world.level.material.MapColor.NETHER);
+        public static final LegacyMaterialColor TERRACOTTA_WHITE = new LegacyMaterialColor(net.minecraft.world.level.material.MapColor.TERRACOTTA_WHITE);
+        public static final LegacyMaterialColor TERRACOTTA_ORANGE = new LegacyMaterialColor(net.minecraft.world.level.material.MapColor.TERRACOTTA_ORANGE);
+        public static final LegacyMaterialColor TERRACOTTA_MAGENTA = new LegacyMaterialColor(net.minecraft.world.level.material.MapColor.TERRACOTTA_MAGENTA);
+        public static final LegacyMaterialColor TERRACOTTA_LIGHT_BLUE = new LegacyMaterialColor(net.minecraft.world.level.material.MapColor.TERRACOTTA_LIGHT_BLUE);
+        public static final LegacyMaterialColor TERRACOTTA_YELLOW = new LegacyMaterialColor(net.minecraft.world.level.material.MapColor.TERRACOTTA_YELLOW);
+        public static final LegacyMaterialColor TERRACOTTA_LIGHT_GREEN = new LegacyMaterialColor(net.minecraft.world.level.material.MapColor.TERRACOTTA_LIGHT_GREEN);
+        public static final LegacyMaterialColor TERRACOTTA_PINK = new LegacyMaterialColor(net.minecraft.world.level.material.MapColor.TERRACOTTA_PINK);
+        public static final LegacyMaterialColor TERRACOTTA_GRAY = new LegacyMaterialColor(net.minecraft.world.level.material.MapColor.TERRACOTTA_GRAY);
+        public static final LegacyMaterialColor TERRACOTTA_LIGHT_GRAY = new LegacyMaterialColor(net.minecraft.world.level.material.MapColor.TERRACOTTA_LIGHT_GRAY);
+        public static final LegacyMaterialColor TERRACOTTA_CYAN = new LegacyMaterialColor(net.minecraft.world.level.material.MapColor.TERRACOTTA_CYAN);
+        public static final LegacyMaterialColor TERRACOTTA_PURPLE = new LegacyMaterialColor(net.minecraft.world.level.material.MapColor.TERRACOTTA_PURPLE);
+        public static final LegacyMaterialColor TERRACOTTA_BLUE = new LegacyMaterialColor(net.minecraft.world.level.material.MapColor.TERRACOTTA_BLUE);
+        public static final LegacyMaterialColor TERRACOTTA_BROWN = new LegacyMaterialColor(net.minecraft.world.level.material.MapColor.TERRACOTTA_BROWN);
+        public static final LegacyMaterialColor TERRACOTTA_GREEN = new LegacyMaterialColor(net.minecraft.world.level.material.MapColor.TERRACOTTA_GREEN);
+        public static final LegacyMaterialColor TERRACOTTA_RED = new LegacyMaterialColor(net.minecraft.world.level.material.MapColor.TERRACOTTA_RED);
+        public static final LegacyMaterialColor TERRACOTTA_BLACK = new LegacyMaterialColor(net.minecraft.world.level.material.MapColor.TERRACOTTA_BLACK);
+        public static final LegacyMaterialColor CRIMSON_NYLIUM = new LegacyMaterialColor(net.minecraft.world.level.material.MapColor.CRIMSON_NYLIUM);
+        public static final LegacyMaterialColor CRIMSON_STEM = new LegacyMaterialColor(net.minecraft.world.level.material.MapColor.CRIMSON_STEM);
+        public static final LegacyMaterialColor CRIMSON_HYPHAE = new LegacyMaterialColor(net.minecraft.world.level.material.MapColor.CRIMSON_HYPHAE);
+        public static final LegacyMaterialColor WARPED_NYLIUM = new LegacyMaterialColor(net.minecraft.world.level.material.MapColor.WARPED_NYLIUM);
+        public static final LegacyMaterialColor WARPED_STEM = new LegacyMaterialColor(net.minecraft.world.level.material.MapColor.WARPED_STEM);
+        public static final LegacyMaterialColor WARPED_HYPHAE = new LegacyMaterialColor(net.minecraft.world.level.material.MapColor.WARPED_HYPHAE);
+        public static final LegacyMaterialColor WARPED_WART_BLOCK = new LegacyMaterialColor(net.minecraft.world.level.material.MapColor.WARPED_WART_BLOCK);
+        public static final LegacyMaterialColor DEEPSLATE = new LegacyMaterialColor(net.minecraft.world.level.material.MapColor.DEEPSLATE);
+        public static final LegacyMaterialColor RAW_IRON = new LegacyMaterialColor(net.minecraft.world.level.material.MapColor.RAW_IRON);
+        public static final LegacyMaterialColor GLOW_LICHEN = new LegacyMaterialColor(net.minecraft.world.level.material.MapColor.GLOW_LICHEN);
+
+        // Forge 1.19.4 SRG aliases (f_76362_..f_76424_)
+        public static final LegacyMaterialColor f_76362_ = NONE;
+        public static final LegacyMaterialColor f_76363_ = GRASS;
+        public static final LegacyMaterialColor f_76364_ = SAND;
+        public static final LegacyMaterialColor f_76365_ = WOOL;
+        public static final LegacyMaterialColor f_76366_ = FIRE;
+        public static final LegacyMaterialColor f_76367_ = ICE;
+        public static final LegacyMaterialColor f_76368_ = METAL;
+        public static final LegacyMaterialColor f_76369_ = PLANT;
+        public static final LegacyMaterialColor f_76370_ = SNOW;
+        public static final LegacyMaterialColor f_76371_ = CLAY;
+        public static final LegacyMaterialColor f_76372_ = DIRT;
+        public static final LegacyMaterialColor f_76373_ = STONE;
+        public static final LegacyMaterialColor f_76374_ = WATER;
+        public static final LegacyMaterialColor f_76375_ = WOOD;
+        public static final LegacyMaterialColor f_76376_ = QUARTZ;
+        public static final LegacyMaterialColor f_76377_ = COLOR_ORANGE;
+        public static final LegacyMaterialColor f_76378_ = COLOR_MAGENTA;
+        public static final LegacyMaterialColor f_76379_ = COLOR_LIGHT_BLUE;
+        public static final LegacyMaterialColor f_76380_ = COLOR_YELLOW;
+        public static final LegacyMaterialColor f_76381_ = COLOR_LIGHT_GREEN;
+        public static final LegacyMaterialColor f_76382_ = COLOR_PINK;
+        public static final LegacyMaterialColor f_76383_ = COLOR_GRAY;
+        public static final LegacyMaterialColor f_76384_ = COLOR_LIGHT_GRAY;
+        public static final LegacyMaterialColor f_76385_ = COLOR_CYAN;
+        public static final LegacyMaterialColor f_76386_ = COLOR_PURPLE;
+        public static final LegacyMaterialColor f_76387_ = COLOR_BLUE;
+        public static final LegacyMaterialColor f_76388_ = COLOR_BROWN;
+        public static final LegacyMaterialColor f_76389_ = COLOR_GREEN;
+        public static final LegacyMaterialColor f_76390_ = COLOR_RED;
+        public static final LegacyMaterialColor f_76391_ = COLOR_BLACK;
+        public static final LegacyMaterialColor f_76392_ = GOLD;
+        public static final LegacyMaterialColor f_76393_ = DIAMOND;
+        public static final LegacyMaterialColor f_76394_ = LAPIS;
+        public static final LegacyMaterialColor f_76395_ = EMERALD;
+        public static final LegacyMaterialColor f_76396_ = PODZOL;
+        public static final LegacyMaterialColor f_76397_ = NETHER;
+        public static final LegacyMaterialColor f_76398_ = TERRACOTTA_WHITE;
+        public static final LegacyMaterialColor f_76399_ = TERRACOTTA_ORANGE;
+        public static final LegacyMaterialColor f_76400_ = TERRACOTTA_MAGENTA;
+        public static final LegacyMaterialColor f_76401_ = TERRACOTTA_LIGHT_BLUE;
+        public static final LegacyMaterialColor f_76402_ = TERRACOTTA_YELLOW;
+        public static final LegacyMaterialColor f_76403_ = TERRACOTTA_LIGHT_GREEN;
+        public static final LegacyMaterialColor f_76404_ = TERRACOTTA_PINK;
+        public static final LegacyMaterialColor f_76405_ = TERRACOTTA_GRAY;
+        public static final LegacyMaterialColor f_76406_ = TERRACOTTA_LIGHT_GRAY;
+        public static final LegacyMaterialColor f_76407_ = TERRACOTTA_CYAN;
+        public static final LegacyMaterialColor f_76408_ = TERRACOTTA_PURPLE;
+        public static final LegacyMaterialColor f_76409_ = TERRACOTTA_BLUE;
+        public static final LegacyMaterialColor f_76410_ = TERRACOTTA_BROWN;
+        public static final LegacyMaterialColor f_76411_ = TERRACOTTA_GREEN;
+        public static final LegacyMaterialColor f_76412_ = TERRACOTTA_RED;
+        public static final LegacyMaterialColor f_76413_ = TERRACOTTA_BLACK;
+        public static final LegacyMaterialColor f_76414_ = CRIMSON_NYLIUM;
+        public static final LegacyMaterialColor f_76415_ = CRIMSON_STEM;
+        public static final LegacyMaterialColor f_76416_ = CRIMSON_HYPHAE;
+        public static final LegacyMaterialColor f_76417_ = WARPED_NYLIUM;
+        public static final LegacyMaterialColor f_76418_ = WARPED_STEM;
+        public static final LegacyMaterialColor f_76419_ = WARPED_HYPHAE;
+        public static final LegacyMaterialColor f_76420_ = WARPED_WART_BLOCK;
+        public static final LegacyMaterialColor f_76421_ = DEEPSLATE;
+        public static final LegacyMaterialColor f_76422_ = RAW_IRON;
+        public static final LegacyMaterialColor f_76423_ = GLOW_LICHEN;
+
+        private final net.minecraft.world.level.material.MapColor mapColor;
+        public final int col;
+        public final int id;
+
+        private LegacyMaterialColor(net.minecraft.world.level.material.MapColor mapColor) {
+            this.mapColor = mapColor != null ? mapColor : net.minecraft.world.level.material.MapColor.NONE;
+            this.col = this.mapColor.col;
+            this.id = this.mapColor.id;
+        }
+
+        public net.minecraft.world.level.material.MapColor toMapColor() {
+            return mapColor;
+        }
+    }
+
+    /** Backport for pre-1.20 {@code net.minecraft.world.level.material.Material}. */
+    public static final class LegacyMaterial {
+        public static final LegacyMaterial AIR = new LegacyMaterial(false, false, false, false, true, LegacyMaterialColor.NONE);
+        public static final LegacyMaterial STRUCTURAL_AIR = new LegacyMaterial(false, false, false, false, true, LegacyMaterialColor.NONE);
+        public static final LegacyMaterial PORTAL = new LegacyMaterial(false, false, false, false, false, LegacyMaterialColor.NONE);
+        public static final LegacyMaterial CLOTH_DECORATION = new LegacyMaterial(false, false, false, true, false, LegacyMaterialColor.WOOL);
+        public static final LegacyMaterial PLANT = new LegacyMaterial(false, false, false, false, false, LegacyMaterialColor.PLANT);
+        public static final LegacyMaterial WATER_PLANT = new LegacyMaterial(false, false, false, false, false, LegacyMaterialColor.WATER);
+        public static final LegacyMaterial REPLACEABLE_PLANT = new LegacyMaterial(false, false, false, true, true, LegacyMaterialColor.PLANT);
+        public static final LegacyMaterial REPLACEABLE_FIREPROOF_PLANT = new LegacyMaterial(false, false, false, false, true, LegacyMaterialColor.PLANT);
+        public static final LegacyMaterial REPLACEABLE_WATER_PLANT = new LegacyMaterial(false, false, false, false, true, LegacyMaterialColor.WATER);
+        public static final LegacyMaterial WATER = new LegacyMaterial(true, false, false, false, true, LegacyMaterialColor.WATER);
+        public static final LegacyMaterial BUBBLE_COLUMN = new LegacyMaterial(true, false, false, false, true, LegacyMaterialColor.WATER);
+        public static final LegacyMaterial LAVA = new LegacyMaterial(true, false, false, false, true, LegacyMaterialColor.FIRE);
+        public static final LegacyMaterial TOP_SNOW = new LegacyMaterial(false, false, false, false, true, LegacyMaterialColor.SNOW);
+        public static final LegacyMaterial FIRE = new LegacyMaterial(false, false, false, false, true, LegacyMaterialColor.FIRE);
+        public static final LegacyMaterial DECORATION = new LegacyMaterial(false, false, false, false, false, LegacyMaterialColor.NONE);
+        public static final LegacyMaterial WEB = new LegacyMaterial(false, false, true, false, false, LegacyMaterialColor.WOOL);
+        public static final LegacyMaterial SCULK = new LegacyMaterial(false, true, true, false, false, LegacyMaterialColor.COLOR_BLACK);
+        public static final LegacyMaterial BUILDABLE_GLASS = new LegacyMaterial(false, true, true, false, false, LegacyMaterialColor.NONE);
+        public static final LegacyMaterial CLAY = new LegacyMaterial(false, true, true, false, false, LegacyMaterialColor.CLAY);
+        public static final LegacyMaterial DIRT = new LegacyMaterial(false, true, true, false, false, LegacyMaterialColor.DIRT);
+        public static final LegacyMaterial GRASS = new LegacyMaterial(false, true, true, false, false, LegacyMaterialColor.GRASS);
+        public static final LegacyMaterial ICE_SOLID = new LegacyMaterial(false, true, true, false, false, LegacyMaterialColor.ICE);
+        public static final LegacyMaterial SAND = new LegacyMaterial(false, true, true, false, false, LegacyMaterialColor.SAND);
+        public static final LegacyMaterial SPONGE = new LegacyMaterial(false, true, true, false, false, LegacyMaterialColor.COLOR_YELLOW);
+        public static final LegacyMaterial SHULKER_SHELL = new LegacyMaterial(false, true, true, false, false, LegacyMaterialColor.COLOR_PURPLE);
+        public static final LegacyMaterial WOOD = new LegacyMaterial(false, true, true, true, false, LegacyMaterialColor.WOOD);
+        public static final LegacyMaterial NETHER_WOOD = new LegacyMaterial(false, true, true, false, false, LegacyMaterialColor.WOOD);
+        public static final LegacyMaterial BAMBOO_SAPLING = new LegacyMaterial(false, false, true, true, false, LegacyMaterialColor.WOOD);
+        public static final LegacyMaterial BAMBOO = new LegacyMaterial(false, true, true, true, false, LegacyMaterialColor.WOOD);
+        public static final LegacyMaterial WOOL = new LegacyMaterial(false, true, true, true, false, LegacyMaterialColor.WOOL);
+        public static final LegacyMaterial EXPLOSIVE = new LegacyMaterial(false, true, true, true, false, LegacyMaterialColor.FIRE);
+        public static final LegacyMaterial LEAVES = new LegacyMaterial(false, true, true, true, false, LegacyMaterialColor.PLANT);
+        public static final LegacyMaterial GLASS = new LegacyMaterial(false, true, true, false, false, LegacyMaterialColor.NONE);
+        public static final LegacyMaterial ICE = new LegacyMaterial(false, true, true, false, false, LegacyMaterialColor.ICE);
+        public static final LegacyMaterial CACTUS = new LegacyMaterial(false, true, true, false, false, LegacyMaterialColor.PLANT);
+        public static final LegacyMaterial STONE = new LegacyMaterial(false, true, true, false, false, LegacyMaterialColor.STONE);
+        public static final LegacyMaterial METAL = new LegacyMaterial(false, true, true, false, false, LegacyMaterialColor.METAL);
+        public static final LegacyMaterial SNOW = new LegacyMaterial(false, true, true, false, false, LegacyMaterialColor.SNOW);
+        public static final LegacyMaterial HEAVY_METAL = new LegacyMaterial(false, true, true, false, false, LegacyMaterialColor.METAL);
+        public static final LegacyMaterial BARRIER = new LegacyMaterial(false, true, true, false, false, LegacyMaterialColor.NONE);
+        public static final LegacyMaterial PISTON = new LegacyMaterial(false, true, true, false, false, LegacyMaterialColor.STONE);
+        public static final LegacyMaterial MOSS = new LegacyMaterial(false, true, true, false, false, LegacyMaterialColor.PLANT);
+        public static final LegacyMaterial VEGETABLE = new LegacyMaterial(false, true, true, false, false, LegacyMaterialColor.PLANT);
+        public static final LegacyMaterial EGG = new LegacyMaterial(false, true, true, false, false, LegacyMaterialColor.PLANT);
+        public static final LegacyMaterial CAKE = new LegacyMaterial(false, true, true, false, false, LegacyMaterialColor.NONE);
+        public static final LegacyMaterial AMETHYST = new LegacyMaterial(false, true, true, false, false, LegacyMaterialColor.COLOR_PURPLE);
+        public static final LegacyMaterial POWDER_SNOW = new LegacyMaterial(false, false, false, false, false, LegacyMaterialColor.SNOW);
+        public static final LegacyMaterial FROGSPAWN = new LegacyMaterial(false, false, false, false, false, LegacyMaterialColor.WATER);
+        public static final LegacyMaterial FROGLIGHT = new LegacyMaterial(false, true, true, false, false, LegacyMaterialColor.NONE);
+
+        // Forge 1.19.4 SRG aliases (exact flag behavior for f_76270_..f_76325_)
+        public static final LegacyMaterial f_76270_ = PISTON;
+        public static final LegacyMaterial f_76271_ = MOSS;
+        public static final LegacyMaterial f_76272_ = DIRT;
+        public static final LegacyMaterial f_76273_ = NETHER_WOOD;
+        public static final LegacyMaterial f_76274_ = LEAVES;
+        public static final LegacyMaterial f_76275_ = GLASS;
+        public static final LegacyMaterial f_76276_ = ICE;
+        public static final LegacyMaterial f_76277_ = CACTUS;
+        public static final LegacyMaterial f_76278_ = STONE;
+        public static final LegacyMaterial f_76279_ = METAL;
+        public static final LegacyMaterial f_76280_ = SNOW;
+        public static final LegacyMaterial f_76281_ = HEAVY_METAL;
+        public static final LegacyMaterial f_76282_ = BARRIER;
+        public static final LegacyMaterial f_76283_ = VEGETABLE;
+        public static final LegacyMaterial f_76284_ = EGG;
+        public static final LegacyMaterial f_76285_ = CAKE;
+        public static final LegacyMaterial f_76286_ = AMETHYST;
+        public static final LegacyMaterial f_76287_ = POWDER_SNOW;
+        public static final LegacyMaterial f_76288_ = FROGSPAWN;
+        public static final LegacyMaterial f_76289_ = FROGLIGHT;
+        public static final LegacyMaterial f_76290_ = STRUCTURAL_AIR;
+        public static final LegacyMaterial f_76291_ = PORTAL;
+        public static final LegacyMaterial f_76292_ = CLOTH_DECORATION;
+        public static final LegacyMaterial f_76293_ = REPLACEABLE_WATER_PLANT;
+        public static final LegacyMaterial f_76294_ = WEB;
+        public static final LegacyMaterial f_76295_ = SCULK;
+        public static final LegacyMaterial f_76296_ = AIR;
+        public static final LegacyMaterial f_76297_ = BUILDABLE_GLASS;
+        public static final LegacyMaterial f_76298_ = WATER_PLANT;
+        public static final LegacyMaterial f_76299_ = REPLACEABLE_PLANT;
+        public static final LegacyMaterial f_76300_ = PLANT;
+        public static final LegacyMaterial f_76301_ = REPLACEABLE_FIREPROOF_PLANT;
+        public static final LegacyMaterial f_76302_ = BAMBOO_SAPLING;
+        public static final LegacyMaterial f_76303_ = BAMBOO;
+        public static final LegacyMaterial f_76304_ = WOOL;
+        public static final LegacyMaterial f_76305_ = WATER;
+        public static final LegacyMaterial f_76306_ = BUBBLE_COLUMN;
+        public static final LegacyMaterial f_76307_ = LAVA;
+        public static final LegacyMaterial f_76308_ = TOP_SNOW;
+        public static final LegacyMaterial f_76309_ = FIRE;
+        public static final LegacyMaterial f_76310_ = DECORATION;
+        public static final LegacyMaterial f_76311_ = CLAY;
+        public static final LegacyMaterial f_76312_ = EXPLOSIVE;
+        public static final LegacyMaterial f_76313_ = ICE_SOLID;
+        public static final LegacyMaterial f_76314_ = DIRT;
+        public static final LegacyMaterial f_76315_ = GRASS;
+        public static final LegacyMaterial f_76316_ = SAND;
+        public static final LegacyMaterial f_76317_ = SPONGE;
+        public static final LegacyMaterial f_76318_ = SHULKER_SHELL;
+        public static final LegacyMaterial f_76319_ = WOOD;
+        public static final LegacyMaterial f_76320_ = WOOD;
+        public static final LegacyMaterial f_76321_ = NETHER_WOOD;
+
+        private final boolean liquid;
+        private final boolean solid;
+        private final boolean blocksMotion;
+        private final boolean flammable;
+        private final boolean replaceable;
+        private final LegacyMaterialColor color;
+
+        public LegacyMaterial(boolean liquid, boolean solid, boolean blocksMotion, boolean flammable, boolean replaceable, LegacyMaterialColor color) {
+            this.liquid = liquid;
+            this.solid = solid;
+            this.blocksMotion = blocksMotion;
+            this.flammable = flammable;
+            this.replaceable = replaceable;
+            this.color = color != null ? color : LegacyMaterialColor.NONE;
+        }
+
+        public boolean isLiquid() { return liquid; }
+        public boolean isSolid() { return solid; }
+        public boolean blocksMotion() { return blocksMotion; }
+        public boolean isFlammable() { return flammable; }
+        public boolean isReplaceable() { return replaceable; }
+        public boolean isSolidBlocking() { return solid && blocksMotion; }
+        public LegacyMaterialColor getColor() { return color; }
+    }
+
+    public static BlockBehaviour.Properties blockPropertiesOf(LegacyMaterial mat) {
+        BlockBehaviour.Properties props = LegacyToolAndArmorItems.createBlockProperties();
+        if (mat != null) {
+            props = props.mapColor(mat.getColor().toMapColor());
+            if (mat.isLiquid()) {
+                props = props.liquid().replaceable();
+            } else if (!mat.blocksMotion() && mat == LegacyMaterial.PLANT) {
+                props = props.noCollision();
+            } else if (mat.isReplaceable()) {
+                props = props.replaceable();
+            }
+            if (mat.isFlammable()) {
+                props = props.ignitedByLava();
+            }
+        }
+        return props;
+    }
+
+    public static BlockBehaviour.Properties blockPropertiesOf(LegacyMaterial mat, LegacyMaterialColor color) {
+        BlockBehaviour.Properties props = blockPropertiesOf(mat);
+        if (color != null) {
+            props = props.mapColor(color.toMapColor());
+        }
+        return props;
+    }
+
+    public static BlockBehaviour.Properties blockPropertiesOf(LegacyMaterial mat, net.minecraft.world.item.DyeColor dyeColor) {
+        BlockBehaviour.Properties props = blockPropertiesOf(mat);
+        if (dyeColor != null) {
+            props = props.mapColor(dyeColor);
+        }
+        return props;
+    }
+
+    public static LegacyMaterial blockStateGetMaterial(BlockBehaviour.BlockStateBase state) {
+        if (state == null || state.isAir()) {
+            return LegacyMaterial.AIR;
+        }
+        if (state.liquid()) {
+            return state.getFluidState().is(net.minecraft.tags.FluidTags.LAVA) ? LegacyMaterial.LAVA : LegacyMaterial.WATER;
+        }
+        if (!state.isSolid()) {
+            return LegacyMaterial.PLANT;
+        }
+        return LegacyMaterial.STONE;
+    }
+
+    public static List<ItemStack> legacyBlockGetDrops(
+            Object self,
+            BlockState state,
+            net.minecraft.world.level.storage.loot.LootContext.Builder lootBuilder
+    ) {
+        if (state != null && state.getBlock() != null && state.getBlock().asItem() != net.minecraft.world.item.Items.AIR) {
+            return Collections.singletonList(new ItemStack(state.getBlock()));
+        }
+        return Collections.emptyList();
+    }
+
+    /** Backport for pre-26.3 {@code BlockPileConfiguration}. */
+    public static class BlockPileConfiguration implements FeatureConfiguration {
+        public static final Codec<BlockPileConfiguration> CODEC = MapCodec.unit((BlockPileConfiguration) null).codec();
+        public final BlockStateProvider stateProvider;
+        public BlockPileConfiguration(BlockStateProvider stateProvider) {
+            this.stateProvider = stateProvider;
+        }
+    }
+
+    /** Extendable Feature shims replacing removed/final-record MC 26.3 feature classes. */
+    public static class LegacyRandomPatchFeature extends LegacyAbstractFeature<RandomPatchConfiguration> {
+        public LegacyRandomPatchFeature(Codec<RandomPatchConfiguration> codec) { super(codec); }
+        @Override public boolean place(FeaturePlaceContext<RandomPatchConfiguration> context) { return false; }
+    }
+
+    public static class LegacyBlockPileFeature extends LegacyAbstractFeature<BlockPileConfiguration> {
+        public LegacyBlockPileFeature(Codec<BlockPileConfiguration> codec) { super(codec); }
+        @Override public boolean place(FeaturePlaceContext<BlockPileConfiguration> context) { return false; }
+    }
+
+    public static class LegacyLakeFeature extends LegacyAbstractFeature<LakeConfiguration> {
+        public LegacyLakeFeature(Codec<LakeConfiguration> codec) { super(codec); }
+        @Override public boolean place(FeaturePlaceContext<LakeConfiguration> context) { return false; }
+    }
+
+    public static class LegacyOreFeature extends LegacyAbstractFeature<OreConfiguration> {
+        public LegacyOreFeature(Codec<OreConfiguration> codec) { super(codec); }
+        @Override public boolean place(FeaturePlaceContext<OreConfiguration> context) { return false; }
+    }
+
+    /** Backport for Forge 1.19.x/1.20.x {@code LiquidBlock(Supplier<FlowingFluid>, Properties)}. */
+    public static class LegacyLiquidBlock extends net.minecraft.world.level.block.LiquidBlock {
+        private static net.minecraft.world.level.material.FlowingFluid resolveInitialFluid(
+                Supplier<? extends net.minecraft.world.level.material.FlowingFluid> supplier
+        ) {
+            if (supplier != null) {
+                try {
+                    net.minecraft.world.level.material.FlowingFluid f = supplier.get();
+                    if (f != null) {
+                        return f;
+                    }
+                } catch (Throwable ignored) {
+                }
+            }
+            return net.minecraft.world.level.material.Fluids.WATER;
+        }
+
+        public LegacyLiquidBlock(
+                Supplier<? extends net.minecraft.world.level.material.FlowingFluid> supplier,
+                BlockBehaviour.Properties properties
+        ) {
+            super(
+                    resolveInitialFluid(supplier),
+                    properties != null ? properties : LegacyToolAndArmorItems.createBlockProperties()
+            );
+        }
+    }
+
+    public static net.minecraft.world.level.block.LiquidBlock createLiquidBlock(
+            Supplier<? extends net.minecraft.world.level.material.FlowingFluid> supplier,
+            BlockBehaviour.Properties properties
+    ) {
+        return new LegacyLiquidBlock(supplier, properties);
+    }
+
+    // Legacy 1.19.4 CreativeModeTabs static CreativeModeTab references (26.3 uses ResourceKeys)
+    public static final CreativeModeTab CREATIVE_MODE_TAB_SPAWN_EGGS =
+            createLegacyCreativeTabRef(net.minecraft.world.item.CreativeModeTabs.SPAWN_EGGS);
+    public static final CreativeModeTab CREATIVE_MODE_TAB_TOOLS_AND_UTILITIES =
+            createLegacyCreativeTabRef(net.minecraft.world.item.CreativeModeTabs.TOOLS_AND_UTILITIES);
+
+    private static CreativeModeTab createLegacyCreativeTabRef(ResourceKey<CreativeModeTab> key) {
+        try {
+            CreativeModeTab existing = BuiltInRegistries.CREATIVE_MODE_TAB.getValue(key);
+            if (existing != null) {
+                return existing;
+            }
+        } catch (Throwable ignored) {
+        }
+        try {
+            return createCreativeModeTabBuilder().build();
+        } catch (Throwable ignored) {
+            return null;
+        }
+    }
+
+    private static final io.github.mcbridge.shim.WeakIdentityMap<net.minecraft.advancements.Advancement, net.minecraft.advancements.AdvancementHolder>
+            ADVANCEMENT_HOLDERS = new io.github.mcbridge.shim.WeakIdentityMap<>();
+
+    public static net.minecraft.advancements.Advancement serverGetAdvancement(
+            net.minecraft.server.ServerAdvancementManager mgr,
+            Identifier id
+    ) {
+        if (mgr == null || id == null) {
+            return null;
+        }
+        net.minecraft.advancements.AdvancementHolder holder = mgr.get(id);
+        if (holder == null) {
+            return null;
+        }
+        ADVANCEMENT_HOLDERS.put(holder.value(), holder);
+        return holder.value();
+    }
+
+    public static net.minecraft.advancements.AdvancementProgress playerAdvancementsGetOrStartProgress(
+            net.minecraft.server.PlayerAdvancements pa,
+            net.minecraft.advancements.Advancement adv
+    ) {
+        net.minecraft.advancements.AdvancementHolder holder = adv != null ? ADVANCEMENT_HOLDERS.get(adv) : null;
+        if (pa == null || holder == null) {
+            return new net.minecraft.advancements.AdvancementProgress();
+        }
+        return pa.getOrStartProgress(holder);
+    }
+
+    public static boolean playerAdvancementsAward(
+            net.minecraft.server.PlayerAdvancements pa,
+            net.minecraft.advancements.Advancement adv,
+            String criterion
+    ) {
+        net.minecraft.advancements.AdvancementHolder holder = adv != null ? ADVANCEMENT_HOLDERS.get(adv) : null;
+        if (pa == null || holder == null || criterion == null) {
+            return false;
+        }
+        return pa.award(holder, criterion);
+    }
+
+    public static java.util.Collection<?> enumPropertyPossibleValues(
+            net.minecraft.world.level.block.state.properties.EnumProperty<?> prop
+    ) {
+        return prop != null ? prop.getPossibleValues() : Collections.emptyList();
+    }
+
+    public static net.minecraft.world.level.gamerules.GameRules levelDataGetGameRules(
+            net.minecraft.world.level.storage.LevelData data
+    ) {
+        net.minecraft.server.MinecraftServer srv =
+                io.github.mcbridge.shim.forge.LegacyNetworkAndHooksBridge.ServerLifecycleHooks.getCurrentServer();
+        if (srv != null) {
+            return srv.getGameRules();
+        }
+        return new net.minecraft.world.level.gamerules.GameRules(net.minecraft.world.flag.FeatureFlags.VANILLA_SET);
+    }
 }
