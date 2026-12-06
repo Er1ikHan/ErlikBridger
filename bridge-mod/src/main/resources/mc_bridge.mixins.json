@@ -1,0 +1,31 @@
+{
+  "required": true,
+  "package": "io.github.mcbridge.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": [
+    "AttachmentHolderMixin",
+    "BlockBehaviourPropertiesMixin",
+    "CreativeModeTabItemDisplayBuilderMixin",
+    "DataComponentInitializersMixin",
+    "EntityLegacySaveDataMixin",
+    "ItemPropertiesMixin",
+    "LivingEntityTickMixin",
+    "MobAttributesMixin",
+    "MultiNoiseBiomeSourceParameterListMixin",
+    "NoiseGeneratorSettingsMixin",
+    "ShapedRecipePatternDataMixin",
+    "SimpleContainerMixin",
+    "StructureAccessor",
+    "StructurePieceMixin",
+    "StructurePiecesBuilderMixin"
+  ],
+  "client": [
+    "IceAndFireTabulaMixin",
+    "InputConstantsMixin",
+    "ModelPartMixin",
+    "PalettedPermutationsMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

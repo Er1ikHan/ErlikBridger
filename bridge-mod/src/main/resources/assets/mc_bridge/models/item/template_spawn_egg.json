@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "mc_bridge:item/spawn_egg",
+    "layer1": "mc_bridge:item/spawn_egg_overlay"
+  }
+}

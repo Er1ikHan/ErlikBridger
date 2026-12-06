@@ -1,0 +1,32 @@
+# Third-party mod staging, local logs, reports, and caches
+oyuna-atilacak-mods/
+dawn-yeni-test/
+derleme-kayitlari/
+logs/
+mowzies-mobs-src/
+test-report-official-twilight/
+upstream/
+test-sonuclari.txt
+MOD-UYUMLULUK-RAPORU.md
+ONCE-OKU-TEST-RAPORU.md
+
+# Build & runtime outputs
+*.jar
+!bridge-mod/gradle/wrapper/gradle-wrapper.jar
+*.zip
+*.log
+bridge-mod/.gradle/
+bridge-mod/build/
+bridge-mod/run/
+.gradle/
+build/
+
+# Python caches
+**/__pycache__/
+*.pyc
+*.pyo
+
+# Secrets & local env
+.env
+.env.*
+*.local

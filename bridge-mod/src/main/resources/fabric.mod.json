@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "id": "mc_bridge",
+  "version": "${version}",
+  "name": "ErlikBridger",
+  "description": "ErlikBridger: Zero-restart plain-JAR compatibility bridge for lower-version Fabric and Forge/NeoForge mods staged in mods/erlik-mods/ on Minecraft 26.3.",
+  "authors": [
+    "Er1ikHan"
+  ],
+  "contact": {
+    "homepage": "https://github.com/Er1ikHan/ErlikBridger",
+    "sources": "https://github.com/Er1ikHan/ErlikBridger",
+    "issues": "https://github.com/Er1ikHan/ErlikBridger/issues"
+  },
+  "icon": "assets/mc_bridge/icon.png",
+  "license": "MIT",
+  "provides": [
+    "erlikbridger"
+  ],
+  "environment": "*",
+  "accessWidener": "mc_bridge.accesswidener",
+  "languageAdapters": {
+    "mcbridge": "io.github.mcbridge.loader.BridgeLanguageAdapter"
+  },
+  "entrypoints": {
+    "preLaunch": [
+      "io.github.mcbridge.loader.BridgePreLaunch"
+    ],
+    "main": [
+      "io.github.mcbridge.BridgeMod"
+    ],
+    "client": [
+      "io.github.mcbridge.BridgeClientMod"
+    ]
+  },
+  "mixins": [
+    "mc_bridge.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.20.0",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
